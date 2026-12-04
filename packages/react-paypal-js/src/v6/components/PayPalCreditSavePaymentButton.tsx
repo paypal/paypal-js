@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, type JSX } from "react";
 
 import { usePayPalCreditSavePaymentSession } from "../hooks/usePayPalCreditSavePaymentSession";
 import { usePayPal } from "../hooks/usePayPal";

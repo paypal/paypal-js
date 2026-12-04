@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, type JSX } from "react";
 
 import { usePayPalCardFieldsSession } from "../hooks/usePayPalCardFields";
 import { toError } from "../utils";

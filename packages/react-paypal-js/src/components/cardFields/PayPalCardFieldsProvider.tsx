@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useState, type JSX } from "react";
 
 import { usePayPalScriptReducer } from "../../hooks/scriptProviderHooks";
 import { getPayPalWindowNamespace, getOwnProperty } from "../../utils";
