@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, type JSX } from "react";
 
 import { useBraintreePayPalBillingAgreementSession } from "../../hooks/Braintree/useBraintreePayPalBillingAgreementSession";
 import { useBraintreePayPal } from "../../hooks/Braintree/useBraintreePayPal";

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, type JSX } from "react";
 
 import { useVenmoOneTimePaymentSession } from "../hooks/useVenmoOneTimePaymentSession";
 import { usePayPal } from "../hooks/usePayPal";
