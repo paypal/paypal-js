@@ -38,9 +38,8 @@ export type PayPalGuestOneTimePaymentSession = Omit<
   "start"
 > & {
   start: (
-    presentationModeOptions?: PayPalGuestPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }`. */
+    presentationModeOptions?: PayPalGuestPresentationModeOptions,
     paymentSessionPromise?: PayPalGuestOneTimePaymentSessionPromise,
   ) => Promise<void>;
 };
