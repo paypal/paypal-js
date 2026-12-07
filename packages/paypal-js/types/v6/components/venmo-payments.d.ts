@@ -32,18 +32,16 @@ export type VenmoSavePaymentSessionPromise = Promise<{
 
 export type VenmoOneTimePaymentSession = Omit<BasePaymentSession, "start"> & {
   start: (
-    presentationModeOptions?: VenmoPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    presentationModeOptions?: VenmoPresentationModeOptions,
     paymentSessionPromise?: VenmoOneTimePaymentSessionPromise,
   ) => Promise<void>;
 };
 
 export type VenmoSavePaymentSession = Omit<BasePaymentSession, "start"> & {
   start: (
-    presentationModeOptions?: VenmoPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    presentationModeOptions?: VenmoPresentationModeOptions,
     paymentSessionPromise?: VenmoSavePaymentSessionPromise,
   ) => Promise<void>;
 };
