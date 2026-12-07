@@ -105,7 +105,7 @@ export function usePayPalCreditSavePaymentSession({
 
     const newSession = createPaymentSession({
       sessionCreator: () =>
-        sdkInstance.createPayPalSavePaymentSession({
+        sdkInstance.createPayPalCreditSavePaymentSession({
           vaultSetupToken,
           ...proxyCallbacks,
         }),
