@@ -727,7 +727,7 @@ import {
 function CreditSaveCheckout() {
   // Fetch eligibility first (or hydrate server-side via eligibleMethodsResponse)
   const { eligiblePaymentMethods, isLoading } = useEligibleMethods({
-    payload: { purchase_units: [{ amount: { currency_code: "USD" } }] },
+    payload: { currencyCode: "USD", paymentFlow: "VAULT_WITHOUT_PAYMENT" },
   });
 
   if (isLoading) {
