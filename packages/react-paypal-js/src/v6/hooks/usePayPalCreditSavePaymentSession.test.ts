@@ -34,7 +34,9 @@ const createMockPayPalCreditSavePaymentSession = (): SavePaymentSession => ({
 const createMockSdkInstance = (
   savePaymentSession = createMockPayPalCreditSavePaymentSession(),
 ) => ({
-  createPayPalSavePaymentSession: jest.fn().mockReturnValue(savePaymentSession),
+  createPayPalCreditSavePaymentSession: jest
+    .fn()
+    .mockReturnValue(savePaymentSession),
 });
 
 describe("usePayPalCreditSavePaymentSession", () => {
@@ -76,7 +78,7 @@ describe("usePayPalCreditSavePaymentSession", () => {
 
       expect(error).toEqual(new Error("no sdk instance available"));
       expect(
-        mockSdkInstance.createPayPalSavePaymentSession,
+        mockSdkInstance.createPayPalCreditSavePaymentSession,
       ).not.toHaveBeenCalled();
     });
 
@@ -139,9 +141,11 @@ describe("usePayPalCreditSavePaymentSession", () => {
       "should handle $description thrown by createPayPalCreditSavePaymentSession",
       ({ thrownError }) => {
         const mockSdkInstanceWithError = {
-          createPayPalSavePaymentSession: jest.fn().mockImplementation(() => {
-            throw thrownError;
-          }),
+          createPayPalCreditSavePaymentSession: jest
+            .fn()
+            .mockImplementation(() => {
+              throw thrownError;
+            }),
         };
 
         mockPayPalContext({ sdkInstance: mockSdkInstanceWithError });
@@ -212,10 +216,10 @@ describe("usePayPalCreditSavePaymentSession", () => {
       renderHook(() => usePayPalCreditSavePaymentSession(props));
 
       const createSessionCall =
-        mockSdkInstance.createPayPalSavePaymentSession.mock.calls[0][0];
+        mockSdkInstance.createPayPalCreditSavePaymentSession.mock.calls[0][0];
 
       expect(
-        mockSdkInstance.createPayPalSavePaymentSession,
+        mockSdkInstance.createPayPalCreditSavePaymentSession,
       ).toHaveBeenCalledWith({
         vaultSetupToken: "test-vault-token",
         onApprove,
@@ -254,10 +258,10 @@ describe("usePayPalCreditSavePaymentSession", () => {
       renderHook(() => usePayPalCreditSavePaymentSession(props));
 
       const createSessionCall =
-        mockSdkInstance.createPayPalSavePaymentSession.mock.calls[0][0];
+        mockSdkInstance.createPayPalCreditSavePaymentSession.mock.calls[0][0];
 
       expect(
-        mockSdkInstance.createPayPalSavePaymentSession,
+        mockSdkInstance.createPayPalCreditSavePaymentSession,
       ).toHaveBeenCalledWith({
         vaultSetupToken: undefined,
         onApprove,
@@ -317,7 +321,7 @@ describe("usePayPalCreditSavePaymentSession", () => {
 
       expect(mockSavePaymentSession.destroy).toHaveBeenCalled();
       expect(
-        mockSdkInstance.createPayPalSavePaymentSession,
+        mockSdkInstance.createPayPalCreditSavePaymentSession,
       ).toHaveBeenCalledWith({
         vaultSetupToken: "test-vault-token-2",
         onApprove,
@@ -350,7 +354,7 @@ describe("usePayPalCreditSavePaymentSession", () => {
 
       expect(mockSavePaymentSession.destroy).toHaveBeenCalled();
       expect(
-        newMockSdkInstance.createPayPalSavePaymentSession,
+        newMockSdkInstance.createPayPalCreditSavePaymentSession,
       ).toHaveBeenCalled();
     });
 
@@ -378,7 +382,7 @@ describe("usePayPalCreditSavePaymentSession", () => {
 
       expect(mockSavePaymentSession.destroy).not.toHaveBeenCalled();
       expect(
-        mockSdkInstance.createPayPalSavePaymentSession,
+        mockSdkInstance.createPayPalCreditSavePaymentSession,
       ).not.toHaveBeenCalled();
     });
   });
