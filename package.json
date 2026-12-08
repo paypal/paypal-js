@@ -45,16 +45,5 @@
     "lint-staged": "^16.2.7",
     "prettier": "^3.8.1",
     "typescript": "^5.9.3"
-  },
-  "allowScripts": {
-    "esbuild@0.21.5": true,
-    "esbuild@0.25.12": true,
-    "fsevents@2.3.3": true,
-    "core-js": false,
-    "es5-ext": false,
-    "protobufjs": false,
-    "@nestjs/core": false,
-    "@openapitools/openapi-generator-cli": false,
-    "@scarf/scarf": false
   }
 }
