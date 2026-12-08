@@ -9,6 +9,9 @@
     "moduleResolution": "bundler",
     "target": "esnext",
     "strict": true,
-    "skipLibCheck": true
+    // Library checking stays on so invalid declarations (ours, or ones we
+    // re-export from @paypal/paypal-js) fail typecheck and the build instead of
+    // breaking consumers who type check with skipLibCheck: false.
+    "skipLibCheck": false
   }
 }
