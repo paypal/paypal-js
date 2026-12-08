@@ -46,9 +46,8 @@ export type PayPalLegacyBillingAgreementsSession = Omit<
   "start"
 > & {
   start: (
-    presentationModeOptions?: PayPalLegacyBillingPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    presentationModeOptions?: PayPalLegacyBillingPresentationModeOptions,
     paymentSessionPromise?: PayPalLegacyBillingAgreementsSessionPromise,
   ) => Promise<void>;
 };

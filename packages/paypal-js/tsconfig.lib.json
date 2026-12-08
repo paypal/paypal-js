@@ -1,0 +1,10 @@
+{
+  // Type checks the published surface (src + hand-written types/*.d.ts) with
+  // library checking enabled, so invalid declarations are caught before release.
+  // Used by `npm run typecheck`, the Rollup build, and typedoc.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": false
+  },
+  "exclude": ["**/*.test.ts"]
+}
