@@ -22,9 +22,9 @@ jobs:
       - name: ⎔ Setup node
         uses: actions/setup-node@v3
         with:
-          # Hard-coding to 24 to get an npm version greater than 11.5.1 for trusted publishing.
+          # Node 24+ ships npm >= 11.5.1, required for trusted publishing.
           # See https://docs.npmjs.com/trusted-publishers.
-          node-version: 24 # ${{ env.NVMRC }}
+          node-version: ${{ env.NVMRC }}
 
       - name: 📥 Download deps
         uses: bahmutov/npm-install@v1
