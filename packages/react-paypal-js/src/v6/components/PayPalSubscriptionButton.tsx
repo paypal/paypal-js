@@ -36,7 +36,7 @@ export const PayPalSubscriptionButton = ({
   type = "subscribe",
   disabled = false,
   ...hookProps
-}: PayPalSubscriptionButtonProps): JSX.Element | null => {
+}: PayPalSubscriptionButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     usePayPalSubscriptionPaymentSession(hookProps);
   const { isHydrated } = usePayPal();

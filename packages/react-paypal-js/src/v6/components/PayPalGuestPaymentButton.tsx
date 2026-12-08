@@ -29,7 +29,7 @@ type PayPalGuestPaymentButtonProps = UsePayPalGuestPaymentSessionProps & {
 export const PayPalGuestPaymentButton = ({
   disabled = false,
   ...hookProps
-}: PayPalGuestPaymentButtonProps): JSX.Element | null => {
+}: PayPalGuestPaymentButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick, buttonRef } =
     usePayPalGuestPaymentSession(hookProps);
   const { isHydrated } = usePayPal();

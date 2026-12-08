@@ -61,7 +61,7 @@ export type BraintreePayPalPayLaterButtonProps =
 export const BraintreePayPalPayLaterButton = ({
   disabled = false,
   ...hookProps
-}: BraintreePayPalPayLaterButtonProps): JSX.Element | null => {
+}: BraintreePayPalPayLaterButtonProps): React.JSX.Element | null => {
   const { eligiblePaymentMethods, isHydrated } = useBraintreePayPal();
   const { error, isPending, handleClick } =
     useBraintreePayPalPayLaterSession(hookProps);
