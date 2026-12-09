@@ -36,7 +36,7 @@ export const PayPalSavePaymentButton = ({
   type = "pay",
   disabled = false,
   ...hookProps
-}: PayPalSavePaymentButtonProps): JSX.Element | null => {
+}: PayPalSavePaymentButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     usePayPalSavePaymentSession(hookProps);
   const { isHydrated } = usePayPal();

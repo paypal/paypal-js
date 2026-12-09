@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, type JSX } from "react";
+import React, { useEffect, useRef, useCallback } from "react";
 
 import { useLPMOneTimePaymentSession } from "../hooks/useLPMOneTimePaymentSession";
 import { usePayPal } from "../hooks/usePayPal";
@@ -51,7 +51,7 @@ export const LPMOneTimePaymentButton = ({
   fieldContainerStyle,
   fieldContainerClassName,
   ...hookProps
-}: LPMOneTimePaymentButtonProps): JSX.Element | null => {
+}: LPMOneTimePaymentButtonProps): React.JSX.Element | null => {
   const config = LPM_REGISTRY[lpm];
   const fieldRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 

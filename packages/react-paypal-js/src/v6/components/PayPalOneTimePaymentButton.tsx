@@ -35,7 +35,7 @@ export const PayPalOneTimePaymentButton = ({
   type = "pay",
   disabled = false,
   ...hookProps
-}: PayPalOneTimePaymentButtonProps): JSX.Element | null => {
+}: PayPalOneTimePaymentButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     usePayPalOneTimePaymentSession(hookProps);
   const { isHydrated } = usePayPal();

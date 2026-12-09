@@ -29,7 +29,7 @@ export const PayPalCardExpiryField = ({
   ariaDescription,
   ariaLabel,
   ariaInvalidErrorMessage,
-}: PayPalCardExpiryFieldProps): JSX.Element | null => {
+}: PayPalCardExpiryFieldProps): React.JSX.Element | null => {
   return (
     <PayPalCardField
       type="expiry"
