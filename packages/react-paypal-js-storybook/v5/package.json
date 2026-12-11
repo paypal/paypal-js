@@ -28,16 +28,16 @@
   },
   "devDependencies": {
     "@codesandbox/sandpack-react": "^0.14.0",
-    "@storybook/addon-docs": "^10.4.6",
-    "@storybook/react": "^10.4.6",
-    "@storybook/react-vite": "^10.4.6",
+    "@storybook/addon-docs": "^10.6.3",
+    "@storybook/react": "^10.6.3",
+    "@storybook/react-vite": "^10.6.3",
     "@types/react": "^17.0.39",
     "@types/react-dom": "^17.0.11",
     "@types/string-template": "^1.0.2",
     "react-element-to-jsx-string": "^14.3.4",
-    "storybook": "^10.4.6",
+    "storybook": "^10.6.3",
     "string-template": "^1.0.0",
     "ts-dedent": "^2.2.0",
-    "vite": "^6.4.4"
+    "vite": "^6.4.6"
   }
 }

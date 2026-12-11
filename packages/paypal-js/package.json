@@ -62,13 +62,13 @@
     "@rollup/plugin-commonjs": "^28.0.0",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@rollup/plugin-replace": "^6.0.2",
-    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-terser": "^1.1.0",
     "@rollup/plugin-typescript": "^12.1.4",
     "@types/node": "^20.10.5",
     "@types/promise-polyfill": "6.0.6",
     "@typescript-eslint/eslint-plugin": "8.59.0",
     "@typescript-eslint/parser": "8.59.0",
-    "@vitest/coverage-v8": "4.1.0",
+    "@vitest/coverage-v8": "4.1.11",
     "eslint": "8.57.1",
     "eslint-plugin-tsdoc": "^0.4.0",
     "filesize": "10.1.0",
@@ -76,12 +76,12 @@
     "jsdom": "^23.0.1",
     "lint-staged": "15.2.0",
     "openapi-typescript": "^7.13.0",
-    "rollup": "^4.9.1",
+    "rollup": "^4.65.0",
     "semver": "7.5.4",
     "tslib": "2.6.2",
     "typedoc": "^0.28.13",
     "typedoc-material-theme": "^1.4.0",
-    "vitest": "4.1.0"
+    "vitest": "4.1.11"
   },
   "dependencies": {
     "promise-polyfill": "^8.3.0"
