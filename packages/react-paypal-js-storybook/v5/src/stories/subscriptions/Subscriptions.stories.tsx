@@ -27,7 +27,7 @@ import type {
   CreateOrderActions,
   OnApproveData,
   OnApproveActions,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 const subscriptionOptions: PayPalScriptOptions = {
   clientId: "test",

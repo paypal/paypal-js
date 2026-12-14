@@ -19,7 +19,7 @@ import { InEligibleError } from "../commons";
 import { getDefaultCode } from "./codeProvider";
 
 import type { FC, ReactElement } from "react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 const uid = generateRandomString();
 const TOKEN_URL = `${FLY_SERVER}/api/paypal/hosted-fields/auth`;

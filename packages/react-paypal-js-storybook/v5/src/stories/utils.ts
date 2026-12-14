@@ -3,7 +3,7 @@ import format from "string-template";
 import { SDK_QUERY_KEYS } from "@paypal/sdk-constants/dist/module";
 
 import type { ReactNode } from "react";
-import type { OrderResponseBody } from "@paypal/paypal-js";
+import type { OrderResponseBody } from "@paypal/paypal-js/sdk-v5";
 
 // FIXME: problem with union on key
 type TokenResponse = {

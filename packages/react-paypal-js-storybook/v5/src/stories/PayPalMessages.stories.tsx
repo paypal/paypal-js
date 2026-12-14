@@ -6,7 +6,7 @@ import { getOptionsFromQueryString } from "./utils";
 import { COMPONENT_PROPS_CATEGORY } from "./constants";
 
 import type { FC } from "react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 const scriptProviderOptions: PayPalScriptOptions = {
   clientId: "test",

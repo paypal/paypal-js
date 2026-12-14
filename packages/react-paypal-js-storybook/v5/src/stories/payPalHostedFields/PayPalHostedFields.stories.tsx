@@ -28,7 +28,7 @@ import { getDefaultCode, getExpirationDateCode } from "./codeHostedFields";
 
 import type { CSSProperties, FC, ReactElement } from "react";
 import type { StoryFn } from "@storybook/react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 type StoryProps = {
   amount: string;
