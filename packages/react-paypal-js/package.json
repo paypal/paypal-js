@@ -17,6 +17,7 @@
   "types": "dist/types/index.d.ts",
   "sideEffects": [
     "./index.js",
+    "./sdk-v5/index.js",
     "./dist/cjs/**",
     "./dist/esm/**",
     "./dist/v6/esm/server.js",
@@ -27,6 +28,11 @@
   },
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/react-paypal-js.js",
+      "require": "./dist/cjs/react-paypal-js.js"
+    },
+    "./sdk-v5": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/esm/react-paypal-js.js",
       "require": "./dist/cjs/react-paypal-js.js"
@@ -56,7 +62,8 @@
     "validate": "npm run check-node-version && npm run typecheck && npm run build && npm run lint && npm test -- --coverage"
   },
   "files": [
-    "dist"
+    "dist",
+    "sdk-v5"
   ],
   "license": "Apache-2.0",
   "repository": {

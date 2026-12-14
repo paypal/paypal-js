@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "main": "./index.js",
+  "module": "../dist/esm/react-paypal-js.js",
+  "types": "../dist/types/index.d.ts",
+  "sideEffects": [
+    "./index.js"
+  ]
+}
