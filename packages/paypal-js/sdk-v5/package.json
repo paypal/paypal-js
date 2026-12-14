@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "main": "./index.js",
+  "module": "../dist/esm/paypal-js.js",
+  "types": "../types/index.d.ts"
+}
