@@ -1,4 +1,4 @@
-import { loadCustomScript } from "@paypal/paypal-js";
+import { loadCustomScript } from "@paypal/paypal-js/sdk-v5";
 
 import { getBraintreeWindowNamespace } from "../../utils";
 import {

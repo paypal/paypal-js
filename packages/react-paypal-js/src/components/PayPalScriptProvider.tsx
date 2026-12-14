@@ -1,5 +1,5 @@
 import React, { useEffect, useReducer } from "react";
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 
 import {
   getScriptID,

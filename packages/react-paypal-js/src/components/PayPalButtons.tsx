@@ -10,7 +10,10 @@ import { useProxyProps } from "../hooks/useProxyProps";
 import { PayPalButtonsErrorBoundary } from "./PayPalButtonsErrorBoundary";
 
 import type { FunctionComponent } from "react";
-import type { PayPalButtonsComponent, OnInitActions } from "@paypal/paypal-js";
+import type {
+  PayPalButtonsComponent,
+  OnInitActions,
+} from "@paypal/paypal-js/sdk-v5";
 import type { PayPalButtonsComponentProps } from "../types";
 
 /**

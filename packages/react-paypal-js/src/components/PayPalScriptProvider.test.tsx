@@ -1,13 +1,13 @@
 import React from "react";
 import { render, waitFor, fireEvent, screen } from "@testing-library/react";
-import { loadScript, PayPalScriptOptions } from "@paypal/paypal-js";
+import { loadScript, PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 import { PayPalScriptProvider } from "./PayPalScriptProvider";
 import { usePayPalScriptReducer } from "../hooks/scriptProviderHooks";
 import { SCRIPT_ID, SDK_SETTINGS } from "../constants";
 import { DISPATCH_ACTION } from "../types/enums";
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
 }));
 

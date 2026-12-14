@@ -1,5 +1,8 @@
 import type { PayPalButtonsComponentProps } from "./paypalButtonTypes";
-import type { CreateOrderActions, OnApproveActions } from "@paypal/paypal-js";
+import type {
+  CreateOrderActions,
+  OnApproveActions,
+} from "@paypal/paypal-js/sdk-v5";
 import type { BraintreeClient } from "./braintree/clientTypes";
 import type {
   BraintreePayPalCheckout,

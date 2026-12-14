@@ -1,7 +1,7 @@
 import React from "react";
 import { mock } from "jest-mock-extended";
 import { render, waitFor } from "@testing-library/react";
-import { loadScript, loadCustomScript } from "@paypal/paypal-js";
+import { loadScript, loadCustomScript } from "@paypal/paypal-js/sdk-v5";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { BraintreePayPalButtons } from "./BraintreePayPalButtons";
@@ -17,9 +17,9 @@ import { FUNDING } from "../../index";
 import type {
   PayPalNamespace,
   PayPalButtonsComponent,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
   loadCustomScript: jest.fn(),
 }));

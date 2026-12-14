@@ -1,7 +1,7 @@
 import { Component } from "react";
 
 import type { ErrorInfo, ReactNode } from "react";
-import type { PayPalButtonOnError } from "@paypal/paypal-js";
+import type { PayPalButtonOnError } from "@paypal/paypal-js/sdk-v5";
 
 /**
  * This component serves as an error boundary for the PayPalButtons component.

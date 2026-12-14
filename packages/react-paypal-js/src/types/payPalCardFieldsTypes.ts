@@ -8,7 +8,7 @@ import {
   PayPalCardFieldsStateObject,
   PayPalCardFieldsComponent,
   PayPalCardFieldsIndividualField,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 export type {
   PayPalCardFieldsInputEvents,

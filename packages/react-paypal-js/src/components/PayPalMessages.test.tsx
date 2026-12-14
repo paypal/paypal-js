@@ -1,16 +1,16 @@
 import React from "react";
 import { render, waitFor } from "@testing-library/react";
 import { mock } from "jest-mock-extended";
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { PayPalMessages } from "..";
 import { PayPalScriptProvider } from "../components/PayPalScriptProvider";
 
 import type { ReactNode } from "react";
-import type { PayPalNamespace } from "@paypal/paypal-js";
+import type { PayPalNamespace } from "@paypal/paypal-js/sdk-v5";
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
 }));
 const mockPayPalNamespace = mock<PayPalNamespace>();
