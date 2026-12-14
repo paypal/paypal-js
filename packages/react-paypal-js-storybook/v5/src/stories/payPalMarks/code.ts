@@ -7,7 +7,7 @@ import {
 import type { Args } from "@storybook/react";
 
 export const getDefaultCode = (fundingSource?: string): string =>
-  `import { PayPalScriptProvider, PayPalMarks } from "@paypal/react-paypal-js";
+  `import { PayPalScriptProvider, PayPalMarks } from "@paypal/react-paypal-js/sdk-v5";
 
 export default function App() {
 	return (
@@ -28,7 +28,7 @@ import {
 	PayPalScriptProvider,
 	PayPalButtons,
 	PayPalMarks,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 // This values are the props in the UI
 const amount = "${args.amount}";

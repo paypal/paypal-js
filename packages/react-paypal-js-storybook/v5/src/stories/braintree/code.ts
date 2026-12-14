@@ -5,7 +5,7 @@ import {
 	PayPalScriptProvider,
 	BraintreePayPalButtons,
 	usePayPalScriptReducer
-} from "@paypal/react-paypal-js";`;
+} from "@paypal/react-paypal-js/sdk-v5";`;
 
 const AUTH_TOKEN_STATEMENT = `const [clientToken, setClientToken] = useState(null);
 

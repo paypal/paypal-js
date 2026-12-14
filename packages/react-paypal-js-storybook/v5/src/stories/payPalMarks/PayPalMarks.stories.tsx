@@ -6,7 +6,7 @@ import {
   PayPalMarks,
   PayPalButtons,
   FUNDING,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import { getOptionsFromQueryString, createOrder, onApprove } from "../utils";
 import { COMPONENT_PROPS_CATEGORY, ORDER_ID, APPROVE } from "../constants";
 import { InEligibleError, defaultProps } from "../commons";

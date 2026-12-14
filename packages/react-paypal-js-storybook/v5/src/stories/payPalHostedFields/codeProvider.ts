@@ -4,7 +4,7 @@ import {
 	PayPalScriptProvider,
 	PayPalHostedFieldsProvider,
 	PayPalHostedField,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 export default function App() {
 	const [clientToken, setClientToken] = useState(null);

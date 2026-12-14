@@ -10,7 +10,7 @@ export const getFormCode = (): string => {
 		usePayPalCardFields,
 		PayPalCardFieldsProvider,
 		PayPalCardFieldsForm,
-	} from "@paypal/react-paypal-js";
+	} from "@paypal/react-paypal-js/sdk-v5";
 
 	export default function App(): JSX.Element {
 		const [isPaying, setIsPaying] = useState(false);
@@ -129,7 +129,7 @@ export const getIndividualFieldCode = (): string => {
     PayPalExpiryField,
     PayPalNameField,
     PayPalNumberField,
-	} from "@paypal/react-paypal-js";
+	} from "@paypal/react-paypal-js/sdk-v5";
 
 	export default function App(): JSX.Element {
 		const [isPaying, setIsPaying] = useState(false);

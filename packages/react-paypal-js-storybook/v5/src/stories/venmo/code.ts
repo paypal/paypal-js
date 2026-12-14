@@ -1,7 +1,7 @@
 import type { Args } from "@storybook/react";
 
 export const getDefaultCode = (style: Args): string =>
-  `import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+  `import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js/sdk-v5";
 
 // Custom error component
 const InEligibleError: FC<{ text?: string }> = ({ text }) => (

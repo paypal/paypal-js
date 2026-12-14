@@ -9,7 +9,7 @@ import {
   getScriptID,
   destroySDKScript,
   usePayPalScriptReducer,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import DocPageStructure from "../components/DocPageStructure";
 import { getDefaultCode } from "./code";
 

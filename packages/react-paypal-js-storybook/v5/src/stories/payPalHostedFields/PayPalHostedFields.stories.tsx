@@ -6,7 +6,7 @@ import {
   PayPalHostedFieldsProvider,
   PayPalHostedField,
   usePayPalHostedFields,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import {
   getOptionsFromQueryString,
   generateRandomString,

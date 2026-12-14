@@ -1,6 +1,9 @@
 import React from "react";
 
-import { PayPalScriptProvider, PayPalMessages } from "@paypal/react-paypal-js";
+import {
+  PayPalScriptProvider,
+  PayPalMessages,
+} from "@paypal/react-paypal-js/sdk-v5";
 import DocPageStructure from "./components/DocPageStructure";
 import { getOptionsFromQueryString } from "./utils";
 import { COMPONENT_PROPS_CATEGORY } from "./constants";
@@ -79,7 +82,7 @@ export const Default: FC<{
  * OVERRIDE STORIES *
  *******************/
 const getDefaultCode = (style: Record<string, unknown>): string =>
-  `import { PayPalScriptProvider, PayPalMessages } from "@paypal/react-paypal-js";
+  `import { PayPalScriptProvider, PayPalMessages } from "@paypal/react-paypal-js/sdk-v5";
 
 const style = ${JSON.stringify(style)};
 

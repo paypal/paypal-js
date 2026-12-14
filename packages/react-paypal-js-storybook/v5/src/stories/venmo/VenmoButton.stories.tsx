@@ -4,7 +4,7 @@ import {
   PayPalScriptProvider,
   FUNDING,
   PayPalButtons,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import { getOptionsFromQueryString, generateRandomString } from "../utils";
 import DocPageStructure from "../components/DocPageStructure";
 import { InEligibleError } from "../commons";
