@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { PayPalSavePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalSavePaymentButton } from "@paypal/react-paypal-js";
 import {
   createVaultToken,
   savePaymentCallbacks,

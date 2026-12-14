@@ -3,12 +3,12 @@ import type { Meta, StoryObj } from "@storybook/react";
 import {
   GooglePayOneTimePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import type {
   UseGooglePayOneTimePaymentSessionProps,
   GooglePayApprovePaymentResponse,
   GooglePayTransactionInfo,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import {
   createOrder,
   googlePayCallbacks,

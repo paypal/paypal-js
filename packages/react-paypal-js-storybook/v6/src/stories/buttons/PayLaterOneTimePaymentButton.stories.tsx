@@ -4,7 +4,7 @@ import type { Decorator } from "@storybook/react";
 import {
   PayLaterOneTimePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import {
   createOrder,
   oneTimePaymentCallbacks,

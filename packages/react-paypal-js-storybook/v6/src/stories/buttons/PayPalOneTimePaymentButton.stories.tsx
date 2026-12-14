@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { PayPalOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalOneTimePaymentButton } from "@paypal/react-paypal-js";
 import {
   createOrder,
   oneTimePaymentCallbacks,

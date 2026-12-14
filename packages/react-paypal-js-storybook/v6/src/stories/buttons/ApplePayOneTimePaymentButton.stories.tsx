@@ -3,11 +3,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import {
   ApplePayOneTimePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import type {
   UseApplePayOneTimePaymentSessionProps,
   ConfirmOrderResponse,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import {
   createOrder,
   applePayCallbacks,

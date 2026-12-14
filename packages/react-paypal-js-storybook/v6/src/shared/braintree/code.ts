@@ -45,11 +45,11 @@ import {
     BraintreePayPalOneTimePaymentButton,
     INSTANCE_LOADING_STATE,
     useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import type {
     BraintreeApprovalData,
     BraintreeV6Namespace,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 declare global {
     interface Window {
@@ -109,11 +109,11 @@ import {
     INSTANCE_LOADING_STATE,
     useBraintreeEligibleMethods,
     useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import type {
     BraintreeApprovalData,
     BraintreeV6Namespace,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 declare global {
     interface Window {
@@ -192,11 +192,11 @@ import {
     BraintreePayPalBillingAgreementButton,
     INSTANCE_LOADING_STATE,
     useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import type {
     BraintreeApprovalData,
     BraintreeV6Namespace,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 declare global {
     interface Window {
@@ -254,11 +254,11 @@ import {
     BraintreePayPalCheckoutWithVaultButton,
     INSTANCE_LOADING_STATE,
     useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import type {
     BraintreeApprovalData,
     BraintreeV6Namespace,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 declare global {
     interface Window {

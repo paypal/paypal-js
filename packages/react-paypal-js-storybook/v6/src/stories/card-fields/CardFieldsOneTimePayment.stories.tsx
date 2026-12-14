@@ -10,7 +10,7 @@ import {
   usePayPalCardFields,
   usePayPalCardFieldsOneTimePaymentSession,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import { action } from "storybook/actions";
 import { createOrder, captureOrder } from "../../shared/utils";
 import { dispatchPaymentResult } from "../../shared/PaymentResult";

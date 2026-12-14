@@ -2,7 +2,7 @@ import type {
   FundingSource,
   LPMName,
   LPMSessionFields,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 export interface LPMStoryConfig {
   currencyCode: string;
