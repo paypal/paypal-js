@@ -23,7 +23,7 @@ import type {
   PayPalV6Namespace,
   OnApproveDataOneTimePayments,
   OnShippingAddressChangeData,
-} from "@paypal/paypal-js/sdk-v6";
+} from "@paypal/paypal-js";
 
 declare global {
   interface Window {

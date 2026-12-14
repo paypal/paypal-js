@@ -33,6 +33,7 @@
   - [V6 Components](#v6-components)
   - [V6 TypeScript Types](#v6-typescript-types)
   - [Complete V6 Example](#complete-v6-example)
+- [Migrating to v12](#migrating-to-v12)
 
 ## Why use paypal-js?
 
@@ -62,6 +63,8 @@ npm install @paypal/paypal-js
 ## Usage
 
 > This section documents the **legacy V5 loader** (`loadScript` / `loadCustomScript`), which resolves with `window.paypal`. For new integrations, use the [V6 SDK Support](#v6-sdk-support) section below.
+>
+> As of v12, the V5 loader is imported from `@paypal/paypal-js/sdk-v5`. The package root (`@paypal/paypal-js`) exports the V6 API. See [Migrating to v12](#migrating-to-v12).
 
 Import the `loadScript` function for asynchronously loading the Paypal JS SDK.
 
@@ -73,7 +76,7 @@ Import the `loadScript` function for asynchronously loading the Paypal JS SDK.
 #### Async/Await
 
 ```js
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 
 let paypal;
 
@@ -95,7 +98,7 @@ if (paypal) {
 #### Promises
 
 ```js
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 
 loadScript({ clientId: "test" })
   .then((paypal) => {
@@ -226,7 +229,7 @@ The `loadScript()` function takes in a second parameter for providing a Promise 
 2. Use a [ponyfill strategy](https://github.com/sindresorhus/ponyfill) that passes a Promise library into `loadScript()` without affecting other code:
 
 ```js
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 import PromisePonyfill from "promise-polyfill";
 
 loadScript(options, PromisePonyfill).then((paypalObject) => {});
@@ -240,7 +243,7 @@ We also provide a legacy build that includes the [promise-polyfill](https://gith
 
 ### Using a CDN
 
-The paypal-js script is also available on the [unpkg CDN](https://unpkg.com/). The iife/paypal-js.js build assigns the `loadScript` function to the window object as `window.paypalLoadScript`. Here's an example:
+The paypal-js script is also available on the [unpkg CDN](https://unpkg.com/). The iife/paypal-js.js build assigns the `loadScript` function to the window object as `window.paypalLoadScript`. The `dist/iife/` builds contain the V5 loader in every version, including v12 and later. Here's an example:
 
 ```html
 <!doctype html>
@@ -269,7 +272,7 @@ The `loadCustomScript` function is a generic script loader function that works w
 #### Async/Await
 
 ```js
-import { loadCustomScript } from "@paypal/paypal-js";
+import { loadCustomScript } from "@paypal/paypal-js/sdk-v5";
 
 try {
   await loadCustomScript({
@@ -289,7 +292,7 @@ try {
 #### Promises
 
 ```js
-import { loadCustomScript } from "@paypal/paypal-js";
+import { loadCustomScript } from "@paypal/paypal-js/sdk-v5";
 
 loadCustomScript({
   url: "https://www.example.com/index.js",
@@ -305,7 +308,7 @@ loadCustomScript({
 
 ## TypeScript Support
 
-This package includes TypeScript type definitions for the PayPal JS SDK. This includes types for the `window.paypal` namespace. We support projects using TypeScript versions >= 3.8.
+This package includes TypeScript type definitions for the PayPal JS SDK. The V5 types, including the global `window.paypal` namespace, are loaded from `@paypal/paypal-js/sdk-v5`. We support projects using TypeScript versions >= 3.8.
 
 ## V6 SDK Support
 
@@ -318,7 +321,7 @@ For eligibility details, see the [Find Eligible Methods API reference](https://d
 Use `loadCoreSdkScript()` to asynchronously load the V6 SDK:
 
 ```ts
-import { loadCoreSdkScript } from "@paypal/paypal-js/sdk-v6";
+import { loadCoreSdkScript } from "@paypal/paypal-js";
 
 const paypal = await loadCoreSdkScript({
   environment: "sandbox", // "sandbox" | "production"
@@ -341,7 +344,7 @@ const paypal = await loadCoreSdkScript({
 After loading, create an instance with `createInstance()`:
 
 ```ts
-import { loadCoreSdkScript } from "@paypal/paypal-js/sdk-v6";
+import { loadCoreSdkScript } from "@paypal/paypal-js";
 
 const paypal = await loadCoreSdkScript({ environment: "sandbox" });
 
@@ -378,7 +381,7 @@ These are the components that currently support the TypeScript types offered for
 
 ### V6 TypeScript Types
 
-Import types from the `@paypal/paypal-js/sdk-v6` subpath:
+Import types from the package root, `@paypal/paypal-js`:
 
 ```ts
 import type {
@@ -389,14 +392,14 @@ import type {
   SdkInstance,
   OnApproveDataOneTimePayments,
   OnShippingAddressChangeData,
-} from "@paypal/paypal-js/sdk-v6";
+} from "@paypal/paypal-js";
 ```
 
 ### Complete V6 Example
 
 ```ts
-import { loadCoreSdkScript } from "@paypal/paypal-js/sdk-v6";
-import type { OnApproveDataOneTimePayments } from "@paypal/paypal-js/sdk-v6";
+import { loadCoreSdkScript } from "@paypal/paypal-js";
+import type { OnApproveDataOneTimePayments } from "@paypal/paypal-js";
 
 async function initPayPal() {
   const paypal = await loadCoreSdkScript({ environment: "sandbox" });
@@ -437,3 +440,28 @@ async function createOrderOnServer() {
 ```
 
 View the [Find Eligible Methods API reference](https://developer.paypal.com/docs/api/payments/v2/#find_eligible_methods) for details on the eligibility endpoint used by `findEligibleMethods()`.
+
+## Migrating to v12
+
+v12 makes the V6 API the default export of the package. The APIs themselves are unchanged; only the import paths move:
+
+| Before (v11)                                                   | v12                        |
+| -------------------------------------------------------------- | -------------------------- |
+| `@paypal/paypal-js/sdk-v6`                                     | `@paypal/paypal-js`        |
+| `@paypal/paypal-js` (V5 API: `loadScript`, `loadCustomScript`) | `@paypal/paypal-js/sdk-v5` |
+
+```ts
+// Before (v11)
+import { loadCoreSdkScript } from "@paypal/paypal-js/sdk-v6";
+import { loadScript } from "@paypal/paypal-js";
+
+// After (v12)
+import { loadCoreSdkScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
+```
+
+- **`/sdk-v6` is deprecated but still works.** It resolves to the same file as the root, so both paths share one module instance and you can migrate file by file. It will be removed in a future major version.
+- **V5 types move too.** Import V5 types such as `PayPalScriptOptions` from `@paypal/paypal-js/sdk-v5`. The global `window.paypal` type is now declared only by `/sdk-v5`, so a project that relies on it without importing from `/sdk-v5` should add `import type {} from "@paypal/paypal-js/sdk-v5";` once.
+- **The package root is ESM-only**, as `/sdk-v6` was. CommonJS consumers of the V5 API should use `require("@paypal/paypal-js/sdk-v5")`.
+- **`/sdk-v5` also resolves in older toolchains** that ignore package.json `exports` (TypeScript `moduleResolution: "node"`, webpack 4, Jest 27).
+- **The CDN builds are unchanged.** `dist/iife/paypal-js.js`, `paypal-js.min.js`, and the `.legacy` variants still contain the V5 loader at the same paths.
