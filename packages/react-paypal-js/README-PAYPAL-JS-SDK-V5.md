@@ -1,6 +1,8 @@
 # react-paypal-js (PayPal JS SDK V5 Documentation)
 
 > **Note:** This documentation is for react-paypal-js with the old PayPal JS SDK V5. For the latest V6 SDK integration see the [main README](./README.md).
+>
+> **v11 and later:** the V5 API is imported from `@paypal/react-paypal-js/sdk-v5`. The package root (`@paypal/react-paypal-js`) now exports the V6 API. See [Migrating to v11](./README.md#migrating-to-v11).
 
 ---
 
@@ -47,7 +49,10 @@ This PayPal React library consists of two main parts:
 
 ```jsx
 // App.js
-import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+import {
+  PayPalScriptProvider,
+  PayPalButtons,
+} from "@paypal/react-paypal-js/sdk-v5";
 
 export default function App() {
   return (
@@ -164,7 +169,7 @@ Here's an example:
 
 ```jsx
 // App.js
-import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js/sdk-v5";
 
 export default function App() {
     function createOrder() {
@@ -246,7 +251,7 @@ The Braintree SDK can be used with the PayPal JS SDK to render the PayPal Button
 import {
   PayPalScriptProvider,
   BraintreePayPalButtons,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 export default function App() {
   return (
@@ -295,7 +300,7 @@ import {
   PayPalHostedFieldsProvider,
   PayPalHostedField,
   usePayPalHostedFields,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 const SubmitPayment = () => {
   // Here declare the variable containing the hostedField instance
@@ -385,7 +390,7 @@ import {
     PayPalCardFieldsProvider,
     PayPalCardFieldsForm
     usePayPalCardFields,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 const SubmitPayment = () => {
     const { cardFields, fields } = usePayPalCardFields();
@@ -456,7 +461,7 @@ import {
   PayPalExpiryField,
   PayPalCVVField,
   usePayPalCardFields,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 const SubmitPayment = () => {
   const { cardFields, fields } = usePayPalCardFields();

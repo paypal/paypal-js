@@ -15,7 +15,7 @@
 
 > **Are you still using the old PayPal JS SDK V5 SDK?**
 >
-> This documentation teaches how to use the latest PayPal JS SDK with react. For the integration using PayPal JS SDK V5 with `PayPalScriptProvider`, `PayPalButtons`, `PayPalHostedFields`, and `BraintreePayPalButtons`, see [README-PAYPAL-JS-SDK-V5.md](./README-PAYPAL-JS-SDK-V5.md).
+> This documentation teaches how to use the latest PayPal JS SDK with react. For the integration using PayPal JS SDK V5 with `PayPalScriptProvider`, `PayPalButtons`, `PayPalHostedFields`, and `BraintreePayPalButtons`, see [README-PAYPAL-JS-SDK-V5.md](./README-PAYPAL-JS-SDK-V5.md). As of v11, the V5 API is imported from `@paypal/react-paypal-js/sdk-v5`.
 
 ---
 
@@ -81,6 +81,7 @@
   - [Available Web Components](#available-web-components)
   - [Button Types](#button-types)
 - [Server-Side Rendering](#server-side-rendering)
+- [Migrating to v11](#migrating-to-v11)
 - [Migration from v8.x (Legacy SDK)](#migration-from-v8x-legacy-sdk)
   - [Before (v8.x)](#before-v8x)
   - [After (v9.0.0)](#after-v900)
@@ -144,7 +145,7 @@ npm install @paypal/react-paypal-js
 import {
   PayPalProvider,
   PayPalOneTimePaymentButton,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function App() {
   return (
@@ -284,10 +285,7 @@ function App() {
 Use the `usePayPal` hook to access the SDK loading status:
 
 ```tsx
-import {
-  usePayPal,
-  INSTANCE_LOADING_STATE,
-} from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPal, INSTANCE_LOADING_STATE } from "@paypal/react-paypal-js";
 
 function CheckoutPage() {
   const { loadingStatus, error } = usePayPal();
@@ -348,7 +346,7 @@ For PayPal, Pay Later, and PayPal Credit one-time payment flows, `onApprove` mus
 Renders a PayPal button for one-time payments.
 
 ```tsx
-import { PayPalOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 <PayPalOneTimePaymentButton
   createOrder={async () => {
@@ -384,7 +382,7 @@ Renders a Venmo button for one-time payments. Requires `"venmo-payments"` in the
 **Props:** Accepts all [Common Button Props](#common-button-props). No additional props.
 
 ```tsx
-import { VenmoOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { VenmoOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 <PayPalProvider
   clientId={clientId}
@@ -432,7 +430,7 @@ import {
   useEligibleMethods,
   INSTANCE_LOADING_STATE,
   usePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function GooglePayCheckout() {
   const { loadingStatus } = usePayPal();
@@ -512,7 +510,7 @@ Renders a Pay Later button for financing options. Country code and product code 
 import {
   PayLaterOneTimePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function PayLaterCheckout() {
   // Fetch eligibility first (or hydrate server-side via eligibleMethodsResponse)
@@ -555,7 +553,7 @@ Renders a guest checkout button for card payments without a PayPal account (Bran
 **Props:** Accepts the order-creation and callback props from [Common Button Props](#common-button-props) (`orderId`/`createOrder`, `presentationMode`, `onApprove`, `onCancel`, `onError`, `onComplete`, `disabled`). This button has no `type` prop.
 
 ```tsx
-import { PayPalGuestPaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalGuestPaymentButton } from "@paypal/react-paypal-js";
 
 <PayPalProvider
   clientId={clientId}
@@ -596,7 +594,7 @@ Renders a button for vaulting a payment method without making a purchase.
 <sub>\* Provide exactly one of `createVaultToken` or `vaultSetupToken`. `onApprove` receives `OnApproveDataSavePayments` (with `vaultSetupToken`).</sub>
 
 ```tsx
-import { PayPalSavePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalSavePaymentButton } from "@paypal/react-paypal-js";
 
 <PayPalSavePaymentButton
   createVaultToken={async () => {
@@ -633,7 +631,7 @@ Renders a PayPal button for subscription payments. Requires `"paypal-subscriptio
 <sub>\* Provide exactly one of `createSubscription` or `subscriptionId`.</sub>
 
 ```tsx
-import { PayPalSubscriptionButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalSubscriptionButton } from "@paypal/react-paypal-js";
 
 <PayPalProvider
   clientId={clientId}
@@ -673,7 +671,7 @@ Renders a PayPal Credit button for one-time payments. The `countryCode` is autom
 import {
   PayPalCreditOneTimePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CreditCheckout() {
   // Fetch eligibility first (or hydrate server-side via eligibleMethodsResponse)
@@ -722,7 +720,7 @@ Renders a PayPal Credit button for saving a credit payment method (vaulting). Th
 import {
   PayPalCreditSavePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CreditSaveCheckout() {
   // Fetch eligibility first (or hydrate server-side via eligibleMethodsResponse)
@@ -795,7 +793,7 @@ import {
   PayPalProvider,
   ApplePayOneTimePaymentButton,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 async function createOrder() {
   const response = await fetch("/api/paypal/create-order", {
@@ -930,7 +928,7 @@ export default function App() {
 
 ## Local Payment Methods (LPM)
 
-`react-paypal-js` ships pre-built components and hooks for 45+ regional Local Payment Methods (LPMs) — iDEAL, Bancontact, BLIK, Pix, Klarna, and more — from the same `@paypal/react-paypal-js/sdk-v6` entry as the other v6 payment methods. With static named imports, compatible production bundlers can remove unused LPM React wrapper components and hooks. When at least one LPM is used, the shared `LPM_REGISTRY` remains in the bundle because it is accessed by runtime key.
+`react-paypal-js` ships pre-built components and hooks for 45+ regional Local Payment Methods (LPMs) — iDEAL, Bancontact, BLIK, Pix, Klarna, and more — from the same `@paypal/react-paypal-js` root entry as the other v6 payment methods. With static named imports, compatible production bundlers can remove unused LPM React wrapper components and hooks. When at least one LPM is used, the shared `LPM_REGISTRY` remains in the bundle because it is accessed by runtime key.
 
 Every LPM exposes the same three integration points, named after the method (e.g. `Ideal`, `Bancontact`, `Pix`):
 
@@ -946,7 +944,7 @@ Generic (non-name-specific) exports — `LPMOneTimePaymentButton`, `useLPMOneTim
 import {
   PayPalProvider,
   IdealOneTimePaymentButton,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 async function createOrder() {
   const response = await fetch("/api/paypal/create-order", {
@@ -993,7 +991,7 @@ LPMs only support `presentationMode="popup"` — `"auto"`, `"modal"`, and other 
 Some LPMs (e.g. Pix, MB WAY, FLOA) require additional buyer-provided data — phone number, billing address, tax ID, or date of birth — passed via session fields rather than the presentation-mode options. Check `LPM_REGISTRY["<lpm>"].sessionFields` for which fields a given LPM needs.
 
 ```tsx
-import { PixInternationalOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PixInternationalOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 <PixInternationalOneTimePaymentButton
   presentationMode="popup"
@@ -1015,7 +1013,7 @@ import { PixInternationalOneTimePaymentButton } from "@paypal/react-paypal-js/sd
 For layouts where the buyer fields need to be positioned independently of the button (e.g. fields above a form, button in a sticky footer), use the enhanced hook form instead — it returns field components and a `LPMSessionProvider` alongside the session state:
 
 ```tsx
-import { useMbwayOneTimePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { useMbwayOneTimePaymentSession } from "@paypal/react-paypal-js";
 
 function MbWayCheckout() {
   // "phone" is a session field for MB WAY (LPM_REGISTRY.mbway.sessionFields),
@@ -1066,7 +1064,7 @@ Wraps card field components and manages the Card Fields session.
 import {
   PayPalProvider,
   PayPalCardFieldsProvider,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function App() {
   return (
@@ -1110,7 +1108,7 @@ function CheckoutForm() {
 Renders a card number input field. Must be used within a [PayPalCardFieldsProvider](#paypalcardfieldsprovider) component.
 
 ```tsx
-import { PayPalCardNumberField } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalCardNumberField } from "@paypal/react-paypal-js";
 
 <PayPalCardNumberField
   placeholder="Card number"
@@ -1123,7 +1121,7 @@ import { PayPalCardNumberField } from "@paypal/react-paypal-js/sdk-v6";
 Renders a card expiry input field. Must be used within a [PayPalCardFieldsProvider](#paypalcardfieldsprovider) component.
 
 ```tsx
-import { PayPalCardExpiryField } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalCardExpiryField } from "@paypal/react-paypal-js";
 
 <PayPalCardExpiryField
   placeholder="MM/YY"
@@ -1136,7 +1134,7 @@ import { PayPalCardExpiryField } from "@paypal/react-paypal-js/sdk-v6";
 Renders a CVV input field. Must be used within a [PayPalCardFieldsProvider](#paypalcardfieldsprovider) component.
 
 ```tsx
-import { PayPalCardCvvField } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalCardCvvField } from "@paypal/react-paypal-js";
 
 <PayPalCardCvvField
   placeholder="CVV"
@@ -1149,7 +1147,7 @@ import { PayPalCardCvvField } from "@paypal/react-paypal-js/sdk-v6";
 Renders a Name input field. Must be used within a [PayPalCardFieldsProvider](#paypalcardfieldsprovider) component. This field is optional, and a transaction can complete without it being rendered or filled.
 
 ```tsx
-import { PayPalCardNameField } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalCardNameField } from "@paypal/react-paypal-js";
 
 <PayPalCardNameField
   placeholder="Name"
@@ -1188,10 +1186,7 @@ All field components ([`PayPalCardNumberField`](#paypalcardnumberfield), [`PayPa
 Returns the PayPal context including the SDK instance and loading status.
 
 ```tsx
-import {
-  usePayPal,
-  INSTANCE_LOADING_STATE,
-} from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPal, INSTANCE_LOADING_STATE } from "@paypal/react-paypal-js";
 
 function MyComponent() {
   const {
@@ -1216,7 +1211,7 @@ Returns eligible payment methods and loading state. Use this to conditionally re
 View the [Find Eligible Methods API reference](https://developer.paypal.com/docs/api/payments/v2/#find_eligible_methods) for the underlying REST endpoint details.
 
 ```tsx
-import { useEligibleMethods } from "@paypal/react-paypal-js/sdk-v6";
+import { useEligibleMethods } from "@paypal/react-paypal-js";
 
 function PaymentOptions() {
   const { eligiblePaymentMethods, isLoading, error } = useEligibleMethods();
@@ -1261,7 +1256,7 @@ const isPayLaterEligible =
 Hook for integrating PayPal messaging (Pay Later promotions).
 
 ```tsx
-import { usePayPalMessages } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalMessages } from "@paypal/react-paypal-js";
 
 function PayLaterMessage() {
   const { error, isReady, handleFetchContent, handleCreateLearnMore } =
@@ -1279,7 +1274,7 @@ function PayLaterMessage() {
 Returns the Card Fields instance initialization errors. Must be used within a [PayPalCardFieldsProvider](#paypalcardfieldsprovider) component.
 
 ```tsx
-import { usePayPalCardFields } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalCardFields } from "@paypal/react-paypal-js";
 
 function CardFields() {
   const { error } = usePayPalCardFields();
@@ -1317,7 +1312,7 @@ For advanced use cases where you need full control over the payment flow, use th
 #### usePayPalOneTimePaymentSession
 
 ```tsx
-import { usePayPalOneTimePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalOneTimePaymentSession } from "@paypal/react-paypal-js";
 
 function CustomPayPalButton() {
   const { isPending, error, handleClick } = usePayPalOneTimePaymentSession({
@@ -1346,7 +1341,7 @@ function CustomPayPalButton() {
 #### useVenmoOneTimePaymentSession
 
 ```tsx
-import { useVenmoOneTimePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { useVenmoOneTimePaymentSession } from "@paypal/react-paypal-js";
 
 function CustomVenmoButton() {
   const { handleClick } = useVenmoOneTimePaymentSession({
@@ -1373,7 +1368,7 @@ function CustomVenmoButton() {
 import {
   usePayLaterOneTimePaymentSession,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CustomPayLaterButton() {
   const { handleClick } = usePayLaterOneTimePaymentSession({
@@ -1417,7 +1412,7 @@ function CustomPayLaterButton() {
 #### usePayPalGuestPaymentSession
 
 ```tsx
-import { usePayPalGuestPaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalGuestPaymentSession } from "@paypal/react-paypal-js";
 
 function CustomPayPalGuestButton() {
   const { handleClick, buttonRef } = usePayPalGuestPaymentSession({
@@ -1445,7 +1440,7 @@ function CustomPayPalGuestButton() {
 #### usePayPalSavePaymentSession
 
 ```tsx
-import { usePayPalSavePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalSavePaymentSession } from "@paypal/react-paypal-js";
 
 function CustomPayPalSaveButton() {
   const { handleClick } = usePayPalSavePaymentSession({
@@ -1468,7 +1463,7 @@ function CustomPayPalSaveButton() {
 #### usePayPalSubscriptionPaymentSession
 
 ```tsx
-import { usePayPalSubscriptionPaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalSubscriptionPaymentSession } from "@paypal/react-paypal-js";
 
 function CustomPayPalSubscriptionButton() {
   const { handleClick } = usePayPalSubscriptionPaymentSession({
@@ -1500,7 +1495,7 @@ For PayPal Credit one-time payments.
 import {
   usePayPalCreditOneTimePaymentSession,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CustomPayPalCreditButton() {
   const { handleClick } = usePayPalCreditOneTimePaymentSession({
@@ -1548,7 +1543,7 @@ For saving PayPal Credit as a payment method.
 import {
   usePayPalCreditSavePaymentSession,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CustomPayPalCreditSaveButton() {
   const { handleClick } = usePayPalCreditSavePaymentSession({
@@ -1596,7 +1591,7 @@ For advanced use cases where you need full control over the Apple Pay flow. Most
 import {
   useApplePayOneTimePaymentSession,
   useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CustomApplePayButton() {
   const { eligiblePaymentMethods, isLoading } = useEligibleMethods({
@@ -1661,7 +1656,7 @@ Use these hooks to handle the Card Fields payment flows. The hooks must be used 
 Hook for managing one-time payment Card Fields sessions.
 
 ```tsx
-import { usePayPalCardFieldsOneTimePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalCardFieldsOneTimePaymentSession } from "@paypal/react-paypal-js";
 
 function CardPaymentForm() {
   const { submit, submitResponse, error } =
@@ -1717,7 +1712,7 @@ function CardPaymentForm() {
 Hook for managing save payment Card Fields sessions.
 
 ```tsx
-import { usePayPalCardFieldsSavePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { usePayPalCardFieldsSavePaymentSession } from "@paypal/react-paypal-js";
 
 function CardPaymentForm() {
   const { submit, submitResponse, error } =
@@ -1800,7 +1795,7 @@ Wraps child components with Braintree context. On mount it validates the namespa
 
 ```tsx
 import { useState, useEffect } from "react";
-import { BraintreePayPalProvider } from "@paypal/react-paypal-js/sdk-v6";
+import { BraintreePayPalProvider } from "@paypal/react-paypal-js";
 
 declare global {
   interface Window {
@@ -1851,8 +1846,8 @@ import {
   BraintreePayPalProvider,
   BraintreePayPalOneTimePaymentButton,
   useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { BraintreeApprovalData } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { BraintreeApprovalData } from "@paypal/react-paypal-js";
 
 function CheckoutPage() {
   const { braintreePayPalCheckoutInstance } = useBraintreePayPal();
@@ -1936,8 +1931,8 @@ Renders a `<paypal-button>` for vault-only flows — saving a buyer's PayPal acc
 import {
   BraintreePayPalBillingAgreementButton,
   useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { BraintreeApprovalData } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { BraintreeApprovalData } from "@paypal/react-paypal-js";
 
 function BillingAgreementButton() {
   const { braintreePayPalCheckoutInstance } = useBraintreePayPal();
@@ -2008,8 +2003,8 @@ Renders a `<paypal-button>` for a combined flow — charging the buyer and savin
 import {
   BraintreePayPalCheckoutWithVaultButton,
   useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { BraintreeApprovalData } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { BraintreeApprovalData } from "@paypal/react-paypal-js";
 
 function CheckoutWithVaultButton() {
   const { braintreePayPalCheckoutInstance } = useBraintreePayPal();
@@ -2076,8 +2071,8 @@ import {
   useBraintreePayPal,
   useBraintreeEligibleMethods,
   INSTANCE_LOADING_STATE,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { BraintreeApprovalData } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { BraintreeApprovalData } from "@paypal/react-paypal-js";
 
 function PayLaterCheckout() {
   const { loadingStatus, braintreePayPalCheckoutInstance } =
@@ -2157,7 +2152,7 @@ Accesses the Braintree PayPal context. Returns the checkout instance, loading st
 import {
   useBraintreePayPal,
   INSTANCE_LOADING_STATE,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CustomCheckout() {
   const { braintreePayPalCheckoutInstance, loadingStatus, error, isHydrated } =
@@ -2196,8 +2191,8 @@ import {
   BraintreePayPalOneTimePaymentButton,
   BraintreePayPalPayLaterButton,
   INSTANCE_LOADING_STATE,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { BraintreeApprovalData } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { BraintreeApprovalData } from "@paypal/react-paypal-js";
 
 function CheckoutButtons() {
   const { loadingStatus, braintreePayPalCheckoutInstance } =
@@ -2271,7 +2266,7 @@ function CheckoutButtons() {
 Creates a one-time payment session. Returns a `handleClick` function to start the PayPal flow. Accepts the same props as `BraintreePayPalOneTimePaymentButton` (minus `type` and `disabled`).
 
 ```tsx
-import { useBraintreePayPalOneTimePaymentSession } from "@paypal/react-paypal-js/sdk-v6";
+import { useBraintreePayPalOneTimePaymentSession } from "@paypal/react-paypal-js";
 
 function CustomPayButton() {
   const { handleClick, isPending, error } =
@@ -2298,7 +2293,7 @@ function CustomPayButton() {
 Creates a billing agreement session for vault flows. Returns a `handleClick` function to start the flow. Accepts the same props as `BraintreePayPalBillingAgreementButton` (minus `type` and `disabled`).
 
 ```tsx
-import { useBraintreePayPalBillingAgreementSession } from "@paypal/react-paypal-js/sdk-v6";
+import { useBraintreePayPalBillingAgreementSession } from "@paypal/react-paypal-js";
 
 function CustomVaultButton() {
   const { handleClick, isPending, error } =
@@ -2325,7 +2320,7 @@ function CustomVaultButton() {
 Creates a checkout-with-vault session combining one-time payment and billing agreement consent. Returns a `handleClick` function. Accepts the same props as `BraintreePayPalCheckoutWithVaultButton` (minus `type` and `disabled`).
 
 ```tsx
-import { useBraintreePayPalCheckoutWithVaultSession } from "@paypal/react-paypal-js/sdk-v6";
+import { useBraintreePayPalCheckoutWithVaultSession } from "@paypal/react-paypal-js";
 
 function CustomCheckoutVaultButton() {
   const { handleClick, isPending, error } =
@@ -2356,7 +2351,7 @@ Creates a Pay Later (Buy Now, Pay Later) session. Returns a `handleClick` functi
 import {
   useBraintreePayPalPayLaterSession,
   useBraintreeEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function CustomPayLaterButton() {
   const { handleClick, isPending } = useBraintreePayPalPayLaterSession({
@@ -2395,7 +2390,7 @@ function CustomPayLaterButton() {
 
 ### Key Braintree Types
 
-Import these types from `@paypal/react-paypal-js/sdk-v6`:
+Import these types from `@paypal/react-paypal-js`:
 
 ```tsx
 import type {
@@ -2407,7 +2402,7 @@ import type {
   BraintreePlanMetadata,
   BraintreePresentationMode,
   BraintreeV6Namespace,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 ```
 
 | Type                        | Description                                                                                            |
@@ -2431,7 +2426,7 @@ import type {
 
 ## Web Components
 
-The V6 SDK uses web components for rendering buttons. These are automatically typed when you import from `@paypal/react-paypal-js/sdk-v6`.
+The V6 SDK uses web components for rendering buttons. These are automatically typed when you import from `@paypal/react-paypal-js`.
 
 ### Available Web Components
 
@@ -2469,8 +2464,8 @@ The `fetchEligibleMethods` function (from the `/server` export path) lets you pr
 
 ```tsx
 // app/checkout/page.tsx (Next.js server component)
-import { fetchEligibleMethods } from "@paypal/react-paypal-js/sdk-v6/server";
-import { PayPalProvider } from "@paypal/react-paypal-js/sdk-v6";
+import { fetchEligibleMethods } from "@paypal/react-paypal-js/server";
+import { PayPalProvider } from "@paypal/react-paypal-js";
 
 import { CheckoutForm } from "./CheckoutForm";
 
@@ -2518,7 +2513,7 @@ import {
   useEligibleMethods,
   PayPalOneTimePaymentButton,
   VenmoOneTimePaymentButton,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 export function CheckoutForm() {
   // No payload → reuses the response hydrated by the provider (no client fetch).
@@ -2542,24 +2537,51 @@ export function CheckoutForm() {
 
 > **Note:** Reuse of the hydrated response only happens when `useEligibleMethods()` is called **without** a payload. Passing a payload makes the hook fetch eligibility on the client (the server-side request payload has a different shape than the client-side `FindEligibleMethodsOptions`, so the two are not interchangeable). If you need custom, payload-specific eligibility on the client, use the [`useEligibleMethods`](#useeligiblemethods) hook directly and skip server hydration.
 
+## Migrating to v11
+
+v11 makes the V6 API the default export of the package. The components and hooks are unchanged; only the import paths move:
+
+| Before (v9–v10)                                                                  | v11                              |
+| -------------------------------------------------------------------------------- | -------------------------------- |
+| `@paypal/react-paypal-js/sdk-v6`                                                 | `@paypal/react-paypal-js`        |
+| `@paypal/react-paypal-js/sdk-v6/server`                                          | `@paypal/react-paypal-js/server` |
+| `@paypal/react-paypal-js` (V5 API: `PayPalScriptProvider`, `PayPalButtons`, ...) | `@paypal/react-paypal-js/sdk-v5` |
+
+```tsx
+// Before (v10)
+import { PayPalProvider } from "@paypal/react-paypal-js/sdk-v6";
+import { fetchEligibleMethods } from "@paypal/react-paypal-js/sdk-v6/server";
+import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+
+// After (v11)
+import { PayPalProvider } from "@paypal/react-paypal-js";
+import { fetchEligibleMethods } from "@paypal/react-paypal-js/server";
+import { PayPalScriptProvider } from "@paypal/react-paypal-js/sdk-v5";
+```
+
+- **`/sdk-v6` and `/sdk-v6/server` are deprecated but still work.** They resolve to the same files as the root and `/server`, so mixed imports share one module instance (and one set of React contexts) and you can migrate file by file. Both paths will be removed in a future major version.
+- **The package root is ESM-only**, as `/sdk-v6` was. There is no CommonJS build of the V6 API. CommonJS consumers of the V5 API should use `require("@paypal/react-paypal-js/sdk-v5")`.
+- **`/server` and the deprecated `/sdk-v6` paths need a toolchain that supports package.json `exports`**: TypeScript `moduleResolution` set to `bundler`, `node16`, or `nodenext`, and a bundler or test runner that reads `exports` (for example webpack 5+ or Jest 28+). The package root and `/sdk-v5` also resolve in older toolchains (TypeScript `moduleResolution: "node"`, webpack 4, Jest 27), so existing V5 integrations can upgrade without changing their build setup.
+- **`@paypal/paypal-js` moves to v12 as well.** react-paypal-js v11 depends on `@paypal/paypal-js` v12, which makes the same change (V6 at the root, V5 at `/sdk-v5`). If you import `@paypal/paypal-js` directly, for example for types, see its [Migrating to v12](https://github.com/paypal/paypal-js/tree/main/packages/paypal-js#migrating-to-v12) guide.
+
 ## Migration from v8.x (Legacy SDK)
 
 The v9.0.0 release introduces the V6 SDK with a new API. Here are the key differences:
 
-| v8.x (Legacy)                   | v9.0.0 (V6 SDK)                                      |
-| ------------------------------- | ---------------------------------------------------- |
-| `PayPalScriptProvider`          | `PayPalProvider`                                     |
-| `PayPalButtons`                 | `PayPalOneTimePaymentButton` or hooks                |
-| `options={{ clientId }}`        | `clientId={clientId}` or `clientToken={clientToken}` |
-| `createOrder` returns `orderId` | `createOrder` returns `{ orderId }`                  |
-| `@paypal/react-paypal-js`       | `@paypal/react-paypal-js/sdk-v6`                     |
+| v8.x (Legacy)                      | v9.0.0 (V6 SDK)                                          |
+| ---------------------------------- | -------------------------------------------------------- |
+| `PayPalScriptProvider`             | `PayPalProvider`                                         |
+| `PayPalButtons`                    | `PayPalOneTimePaymentButton` or hooks                    |
+| `options={{ clientId }}`           | `clientId={clientId}` or `clientToken={clientToken}`     |
+| `createOrder` returns `orderId`    | `createOrder` returns `{ orderId }`                      |
+| `@paypal/react-paypal-js` (V5 API) | `@paypal/react-paypal-js` (V6 API; `/sdk-v6` before v11) |
 
 **Eligibility:** v8.x gated funding sources with the `FUNDING` constant. In v9,
 check eligibility with the [`useEligibleMethods`](#useeligiblemethods) hook and
 render buttons conditionally:
 
 ```tsx
-import { useEligibleMethods } from "@paypal/react-paypal-js/sdk-v6";
+import { useEligibleMethods } from "@paypal/react-paypal-js";
 
 const { eligiblePaymentMethods, isLoading } = useEligibleMethods({
   payload: { currencyCode: "USD" },
@@ -2609,7 +2631,7 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import {
   PayPalProvider,
   PayPalOneTimePaymentButton,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 <PayPalProvider clientId={clientId} environment="sandbox" pageType="checkout">
   <PayPalOneTimePaymentButton
@@ -2634,7 +2656,7 @@ This package includes full TypeScript definitions. Under the hood, `react-paypal
 `INSTANCE_LOADING_STATE` is a runtime enum, so import it as a value (not with `import type`):
 
 ```tsx
-import { INSTANCE_LOADING_STATE } from "@paypal/react-paypal-js/sdk-v6";
+import { INSTANCE_LOADING_STATE } from "@paypal/react-paypal-js";
 
 import type {
   // Web component props
@@ -2657,7 +2679,7 @@ import type {
   PayPalSubscriptionButtonProps,
   PayPalCreditOneTimePaymentButtonProps,
   PayPalCreditSavePaymentButtonProps,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 ```
 
 ### Web Component Types
