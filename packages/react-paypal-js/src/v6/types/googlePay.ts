@@ -3,7 +3,7 @@ import type {
   GooglePayIsReadyToPayRequest,
   GooglePayPaymentDataRequest,
   GooglePayPaymentMethodData,
-} from "@paypal/paypal-js/sdk-v6";
+} from "@paypal/paypal-js";
 
 declare global {
   interface Window {

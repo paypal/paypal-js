@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import { act, render, waitFor } from "@testing-library/react";
-import { loadCoreSdkScript } from "@paypal/paypal-js/sdk-v6";
+import { loadCoreSdkScript } from "@paypal/paypal-js";
 
 import { expectCurrentErrorValue } from "../hooks/useErrorTestUtil";
 import { PayPalProvider } from "./PayPalProvider";
@@ -36,7 +36,7 @@ export const TEST_ELIGIBILITY_HOOK_RESULT = {
   },
 };
 
-jest.mock("@paypal/paypal-js/sdk-v6", () => ({
+jest.mock("@paypal/paypal-js", () => ({
   loadCoreSdkScript: jest.fn(),
 }));
 

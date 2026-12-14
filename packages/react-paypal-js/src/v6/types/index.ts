@@ -2,7 +2,7 @@ export * from "./ProviderEnums";
 export * from "./braintree";
 export * from "./googlePay";
 
-export type * from "@paypal/paypal-js/sdk-v6";
+export type * from "@paypal/paypal-js";
 export type * from "./sdkWebComponents";
 
 export interface BasePaymentSessionReturn {
