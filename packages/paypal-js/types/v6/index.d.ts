@@ -266,6 +266,8 @@ export function loadCoreSdkScript(
   options: LoadCoreSdkScriptOptions,
 ): Promise<PayPalV6Namespace | null>;
 
+export const version: string;
+
 // Components
 export * from "./components/paypal-payments";
 export * from "./components/paypal-guest-payments";
