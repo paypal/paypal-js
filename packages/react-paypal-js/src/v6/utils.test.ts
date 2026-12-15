@@ -264,6 +264,14 @@ describe("deepEqual", () => {
       expect(deepEqual({ a: 1 }, { a: 1, b: 2 })).toBe(false);
     });
 
+    test("returns false when an undefined value is swapped for another key", () => {
+      const obj1 = { a: 1, b: undefined };
+      const obj2 = { a: 1, c: 2 };
+
+      expect(deepEqual(obj1, obj2)).toBe(false);
+      expect(deepEqual(obj2, obj1)).toBe(false);
+    });
+
     test("returns true for equal nested objects", () => {
       expect(deepEqual({ a: { b: { c: 1 } } }, { a: { b: { c: 1 } } })).toBe(
         true,

@@ -244,7 +244,11 @@ export function deepEqual(
   }
 
   for (const key of keys1) {
-    if (!deepEqual(record1[key], record2[key], maxDepth, currentDepth + 1)) {
+    // A missing key reads as undefined, so check that the key exists too
+    if (
+      !Object.prototype.hasOwnProperty.call(record2, key) ||
+      !deepEqual(record1[key], record2[key], maxDepth, currentDepth + 1)
+    ) {
       return false;
     }
   }
