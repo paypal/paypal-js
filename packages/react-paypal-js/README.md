@@ -84,7 +84,7 @@
 - [Migrating to v11](#migrating-to-v11)
 - [Migration from v8.x (Legacy SDK)](#migration-from-v8x-legacy-sdk)
   - [Before (v8.x)](#before-v8x)
-  - [After (v9.0.0)](#after-v900)
+  - [After (v11)](#after-v11)
 - [TypeScript](#typescript)
   - [Web Component Types](#web-component-types)
 - [Browser Support](#browser-support)
@@ -2566,9 +2566,9 @@ import { PayPalScriptProvider } from "@paypal/react-paypal-js/sdk-v5";
 
 ## Migration from v8.x (Legacy SDK)
 
-The v9.0.0 release introduces the V6 SDK with a new API. Here are the key differences:
+v9.0.0 introduced the V6 SDK with a new API, under `@paypal/react-paypal-js/sdk-v6`. From v11 it's the package root. The examples below use v11 imports. Here are the key differences:
 
-| v8.x (Legacy)                      | v9.0.0 (V6 SDK)                                          |
+| v8.x (Legacy)                      | v9.0.0+ (V6 SDK)                                         |
 | ---------------------------------- | -------------------------------------------------------- |
 | `PayPalScriptProvider`             | `PayPalProvider`                                         |
 | `PayPalButtons`                    | `PayPalOneTimePaymentButton` or hooks                    |
@@ -2576,8 +2576,8 @@ The v9.0.0 release introduces the V6 SDK with a new API. Here are the key differ
 | `createOrder` returns `orderId`    | `createOrder` returns `{ orderId }`                      |
 | `@paypal/react-paypal-js` (V5 API) | `@paypal/react-paypal-js` (V6 API; `/sdk-v6` before v11) |
 
-**Eligibility:** v8.x gated funding sources with the `FUNDING` constant. In v9,
-check eligibility with the [`useEligibleMethods`](#useeligiblemethods) hook and
+**Eligibility:** v8.x gated funding sources with the `FUNDING` constant. In v9 and
+later, check eligibility with the [`useEligibleMethods`](#useeligiblemethods) hook and
 render buttons conditionally:
 
 ```tsx
@@ -2625,7 +2625,7 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 </PayPalScriptProvider>;
 ```
 
-### After (v9.0.0)
+### After (v11)
 
 ```tsx
 import {
