@@ -11,6 +11,7 @@ import {
   INSTANCE_LOADING_STATE,
 } from "../types/ProviderEnums";
 
+import type { FindEligibleMethodsOptions } from "../types";
 import type { PayPalState } from "../context/PayPalProviderContext";
 
 describe("useEligibleMethods", () => {
@@ -627,6 +628,40 @@ describe("useEligibleMethods", () => {
       expect(mockSdkInstance!.findEligibleMethods).toHaveBeenLastCalledWith({
         currency: "EUR",
       });
+    });
+
+    test("should fetch when cached eligibility used an undefined field and the payload has a different field", async () => {
+      const mockSdkInstance = createMockSdkInstance();
+      const payload: FindEligibleMethodsOptions = {
+        currencyCode: "USD",
+        paymentFlow: "VAULT_WITHOUT_PAYMENT",
+      };
+
+      const { result } = renderHook(() => useEligibleMethods({ payload }), {
+        wrapper: createWrapper({
+          sdkInstance: mockSdkInstance,
+          eligiblePaymentMethods: {
+            isEligible: jest.fn().mockReturnValue(true),
+            getDetails: jest.fn(),
+          },
+          eligiblePaymentMethodsPayload: {
+            currencyCode: "USD",
+            amount: undefined,
+          },
+          loadingStatus: INSTANCE_LOADING_STATE.RESOLVED,
+        }),
+      });
+
+      expect(result.current.isLoading).toBe(true);
+
+      await act(async () => {
+        await Promise.resolve();
+      });
+
+      expect(mockSdkInstance!.findEligibleMethods).toHaveBeenCalledTimes(1);
+      expect(mockSdkInstance!.findEligibleMethods).toHaveBeenCalledWith(
+        payload,
+      );
     });
 
     test("should NOT re-fetch when payload object reference changes but content is the same", async () => {
