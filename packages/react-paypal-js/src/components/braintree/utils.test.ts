@@ -12,7 +12,7 @@ import type {
   OnApproveBraintreeData,
 } from "../../types/braintreePayPalButtonTypes";
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadCustomScript: jest.fn(),
 }));
 jest.mock("../../utils");

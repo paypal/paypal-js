@@ -1,4 +1,4 @@
-import { loadCustomScript } from "@paypal/paypal-js";
+import { loadCustomScript } from "@paypal/paypal-js/sdk-v5";
 
 import { getBraintreeWindowNamespace } from "../../utils";
 import {
@@ -33,7 +33,7 @@ const isValidBraintreeNamespace = (braintreeSource?: BraintreeNamespace) => {
  * through the createOrder, createBillingAgreement and onApprove callbacks
  *
  * @param braintreeButtonProps the component button options
- * @returns a new copy of the component button options casted as {@link PayPalButtonsComponentProps}
+ * @returns a new copy of the component button options casted as PayPalButtonsComponentProps
  */
 export const decorateActions = (
   buttonProps: BraintreePayPalButtonsComponentProps,

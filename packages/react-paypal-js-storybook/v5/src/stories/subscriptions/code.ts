@@ -44,7 +44,7 @@ import {
 	PayPalScriptProvider,
 	PayPalButtons,
 	usePayPalScriptReducer
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 const ButtonWrapper = ({ type }) => {
 	const [{ options }, dispatch] = usePayPalScriptReducer();

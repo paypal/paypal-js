@@ -6,8 +6,8 @@ import {
   PayPalProvider,
   usePayPal,
   INSTANCE_LOADING_STATE,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { Components } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { Components } from "@paypal/react-paypal-js";
 import { PAYPAL_CLIENT_ID } from "../shared/utils";
 
 const DEFAULT_COMPONENTS: Components[] = [
@@ -103,7 +103,8 @@ export const withPayPalProvider: Decorator = (Story, context) => {
     (context.parameters?.sdkComponents as Components[] | undefined) ??
     DEFAULT_COMPONENTS;
   const testBuyerCountry = context.parameters?.testBuyerCountry as
-    string | undefined;
+    | string
+    | undefined;
 
   return (
     <ProviderWrapper

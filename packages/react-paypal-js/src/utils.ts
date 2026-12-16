@@ -3,7 +3,7 @@ import {
   DEFAULT_BRAINTREE_NAMESPACE,
 } from "./constants";
 
-import type { PayPalNamespace } from "@paypal/paypal-js";
+import type { PayPalNamespace } from "@paypal/paypal-js/sdk-v5";
 import type { BraintreeNamespace } from "./types";
 
 type ErrorMessageParams = {

@@ -6,7 +6,7 @@ import {
   PayPalButtons,
   usePayPalScriptReducer,
   DISPATCH_ACTION,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import { getOptionsFromQueryString, generateRandomString } from "../utils";
 import {
   ORDER_ID,
@@ -20,14 +20,14 @@ import { InEligibleError, defaultProps } from "../commons";
 import { getDefaultCode } from "./code";
 
 import type { FC, ReactElement } from "react";
-import type { PayPalButtonsComponentProps } from "@paypal/react-paypal-js";
+import type { PayPalButtonsComponentProps } from "@paypal/react-paypal-js/sdk-v5";
 import type {
   PayPalScriptOptions,
   CreateSubscriptionActions,
   CreateOrderActions,
   OnApproveData,
   OnApproveActions,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 const subscriptionOptions: PayPalScriptOptions = {
   clientId: "test",

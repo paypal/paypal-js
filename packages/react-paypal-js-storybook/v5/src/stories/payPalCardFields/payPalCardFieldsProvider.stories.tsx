@@ -6,7 +6,7 @@ import {
   PayPalCardFieldsProvider,
   PayPalCardFieldsForm,
   usePayPalCardFields,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import {
   getOptionsFromQueryString,
   generateRandomString,
@@ -26,7 +26,7 @@ import type { FC } from "react";
 import type {
   CardFieldsOnApproveData,
   PayPalScriptOptions,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 const uid = generateRandomString();
 const scriptProviderOptions: PayPalScriptOptions = {

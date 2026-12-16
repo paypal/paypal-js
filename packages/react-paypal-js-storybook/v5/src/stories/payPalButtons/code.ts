@@ -12,7 +12,7 @@ import {
     PayPalScriptProvider,
     PayPalButtons,
     usePayPalScriptReducer
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 // This value is from the props in the UI
 const style = ${JSON.stringify(args.style)};
@@ -93,7 +93,7 @@ import {
     PayPalScriptProvider,
     PayPalButtons,
     usePayPalScriptReducer
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 // This value is from the props in the UI
 const style = ${JSON.stringify(args.style)};

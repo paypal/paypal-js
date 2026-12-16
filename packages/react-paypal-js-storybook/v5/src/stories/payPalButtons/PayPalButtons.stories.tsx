@@ -7,7 +7,7 @@ import {
   PayPalScriptProvider,
   PayPalButtons,
   FUNDING,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import {
   getOptionsFromQueryString,
   generateRandomString,
@@ -31,7 +31,7 @@ import type {
   PayPalScriptOptions,
   PayPalButtonsComponentOptions,
   FUNDING_SOURCE,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 import type { StoryFn } from "@storybook/react";
 
 type StoryProps = {

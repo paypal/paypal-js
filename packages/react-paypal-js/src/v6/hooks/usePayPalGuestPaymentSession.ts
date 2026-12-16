@@ -11,7 +11,7 @@ import type {
   PayPalGuestOneTimePaymentSessionOptions,
   PayPalGuestOneTimePaymentSessionPromise,
   PayPalGuestPresentationModeOptions,
-} from "@paypal/paypal-js/sdk-v6";
+} from "@paypal/paypal-js";
 import type { BasePaymentSessionReturn } from "../types";
 
 interface PayPalGuestPaymentSessionReturn extends BasePaymentSessionReturn {

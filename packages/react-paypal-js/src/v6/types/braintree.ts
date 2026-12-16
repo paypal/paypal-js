@@ -1,4 +1,4 @@
-import type { FindEligibleMethodsGetDetails } from "@paypal/paypal-js/sdk-v6";
+import type { FindEligibleMethodsGetDetails } from "@paypal/paypal-js";
 
 // ---- Shared types ----
 

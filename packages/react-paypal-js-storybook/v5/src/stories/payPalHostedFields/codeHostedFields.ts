@@ -119,7 +119,7 @@ import {
 	PayPalHostedFieldsProvider,
 	PayPalHostedField,
 	usePayPalHostedFields,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 const CUSTOM_FIELD_STYLE = ${JSON.stringify(args.style)};
 const INVALID_COLOR = {

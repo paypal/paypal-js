@@ -17,7 +17,7 @@ import type {
   OnErrorData,
   ConfirmOrderResponse,
   GooglePayApprovePaymentResponse,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import { action } from "storybook/actions";
 import { dispatchPaymentResult } from "./PaymentResult";
 

@@ -11,7 +11,7 @@ import { useProxyProps } from "../../hooks/useProxyProps";
 import type {
   PayPalCardFieldsComponentOptions,
   PayPalCardFieldsComponent,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 import type { PayPalCardFieldsNamespace } from "../../types/payPalCardFieldsTypes";
 
 type CardFieldsProviderProps = PayPalCardFieldsComponentOptions & {

@@ -9,12 +9,12 @@ import {
   getScriptID,
   destroySDKScript,
   usePayPalScriptReducer,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import DocPageStructure from "../components/DocPageStructure";
 import { getDefaultCode } from "./code";
 
 import type { FC, ReactElement } from "react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 const scriptProviderOptions: PayPalScriptOptions = {
   clientId: "test",

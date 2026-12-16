@@ -4,7 +4,7 @@ import { action } from "storybook/actions";
 import {
   PayPalScriptProvider,
   BraintreePayPalButtons,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import {
   getOptionsFromQueryString,
   generateRandomString,
@@ -30,13 +30,13 @@ import type {
   PayPalScriptOptions,
   PayPalButtonsComponentOptions,
   FUNDING_SOURCE,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 import type { StoryFn } from "@storybook/react";
 import type {
   CreateOrderBraintreeActions,
   OnApproveBraintreeActions,
   OnApproveBraintreeData,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 type StoryProps = {
   style: PayPalButtonsComponentOptions["style"];

@@ -11,7 +11,7 @@ import type { FC, ReactNode } from "react";
 import type {
   PayPalMarksComponentOptions,
   PayPalMarksComponent,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 export interface PayPalMarksComponentProps extends PayPalMarksComponentOptions {
   /**

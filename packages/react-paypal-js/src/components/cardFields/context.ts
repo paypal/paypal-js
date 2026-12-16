@@ -3,7 +3,7 @@ import { createContext } from "react";
 import { ignore } from "./utils";
 import { RegistryHookReturnType } from "./hooks";
 
-import type { PayPalCardFieldsComponent } from "@paypal/paypal-js";
+import type { PayPalCardFieldsComponent } from "@paypal/paypal-js/sdk-v5";
 
 export type PayPalCardFieldsContextType = {
   cardFieldsForm: PayPalCardFieldsComponent | null;

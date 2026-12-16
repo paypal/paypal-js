@@ -12,7 +12,7 @@ const TEST_CLIENT_TOKEN = "test-client-token";
 
 /**
  * Unlike PayPalProvider.test.tsx, this file does NOT mock
- * @paypal/paypal-js/sdk-v6 -- it exercises the real, built loadCoreSdkScript
+ * @paypal/paypal-js -- it exercises the real, built loadCoreSdkScript
  * (see jest.config's moduleNameMapper) so we can verify the actual <script>
  * tag injected into the page, matching how packages/paypal-js/src/v6/index.test.ts
  * verifies the same thing on the paypal-js side.

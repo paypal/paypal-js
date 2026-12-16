@@ -11,7 +11,7 @@ import type { FC } from "react";
 import type {
   PayPalMessagesComponentOptions,
   PayPalMessagesComponent,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 export interface PayPalMessagesComponentProps extends PayPalMessagesComponentOptions {
   forceReRender?: unknown[];

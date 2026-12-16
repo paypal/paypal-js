@@ -1,7 +1,7 @@
 import React from "react";
 import { render, waitFor } from "@testing-library/react";
 import { ErrorBoundary } from "react-error-boundary";
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 import { mock } from "jest-mock-extended";
 
 import { PayPalScriptProvider } from "../PayPalScriptProvider";
@@ -45,7 +45,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   </ErrorBoundary>
 );
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
 }));
 const mockCreateOrder = mock<() => Promise<string>>();

@@ -2,14 +2,19 @@
   "name": "@paypal/paypal-js",
   "version": "11.3.1",
   "description": "Loading wrapper and TypeScript types for the PayPal JS SDK",
-  "main": "index.js",
-  "module": "dist/esm/paypal-js.js",
-  "types": "types/index.d.ts",
+  "main": "dist/v6/esm/paypal-js.js",
+  "module": "dist/v6/esm/paypal-js.js",
+  "types": "types/v6/index.d.ts",
   "publishConfig": {
     "access": "public"
   },
   "exports": {
     ".": {
+      "types": "./types/v6/index.d.ts",
+      "import": "./dist/v6/esm/paypal-js.js",
+      "default": "./dist/v6/esm/paypal-js.js"
+    },
+    "./sdk-v5": {
       "types": "./types/index.d.ts",
       "import": "./dist/esm/paypal-js.js",
       "require": "./dist/cjs/paypal-js.js"
@@ -38,6 +43,7 @@
   "files": [
     "dist",
     "types",
+    "sdk-v5",
     "!types/**/*.test.ts"
   ],
   "keywords": [

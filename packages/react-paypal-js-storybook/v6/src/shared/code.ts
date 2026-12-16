@@ -11,7 +11,7 @@
 export const getPayPalOneTimePaymentButtonCode = (): string => `
 // Option 1: Lazy order creation (Recommended)
 // The order is created only when the buyer clicks the button.
-import { PayPalProvider, PayPalOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {
@@ -60,7 +60,7 @@ export const getPayPalOneTimePaymentButtonEagerCode = (): string => `
 // Useful when you need to create the order before the button renders
 // (e.g., server-side order creation, or shared order across multiple buttons).
 import { useEffect, useState } from "react";
-import { PayPalProvider, PayPalOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 function Checkout() {
     const [orderId, setOrderId] = useState<string | null>(null);
@@ -111,7 +111,7 @@ export default function App() {
 export const getVenmoOneTimePaymentButtonCode = (): string => `
 // Option 1: Lazy order creation (Recommended)
 // The order is created only when the buyer clicks the button.
-import { PayPalProvider, VenmoOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, VenmoOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {
@@ -148,7 +148,7 @@ export const getVenmoOneTimePaymentButtonEagerCode = (): string => `
 // Option 2: Eager order creation
 // The order is created on page load and passed directly as a prop.
 import { useEffect, useState } from "react";
-import { PayPalProvider, VenmoOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, VenmoOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 function Checkout() {
     const [orderId, setOrderId] = useState<string | null>(null);
@@ -195,7 +195,7 @@ export const getVenmoOneTimePaymentButtonVaultWithPaymentCode = (): string => `
 // Option 3: Vault with purchase
 // Pass savePayment to also vault the buyer's Venmo account while completing this order
 // (VAULT_WITH_PAYMENT). For a vault-only flow with no purchase, use VenmoSavePaymentButton instead.
-import { PayPalProvider, VenmoOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, VenmoOneTimePaymentButton } from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {
@@ -235,7 +235,7 @@ export const getVenmoSavePaymentButtonCode = (): string => `
 // Option 1: Lazy vault token creation (Recommended)
 // The vault setup token is created only when the buyer clicks the button.
 // This is a vault-only flow with no purchase (VAULT_WITHOUT_PAYMENT).
-import { PayPalProvider, VenmoSavePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, VenmoSavePaymentButton } from "@paypal/react-paypal-js";
 
 async function createVaultToken() {
     const response = await fetch("/api/paypal/create-vault-token", {
@@ -270,7 +270,7 @@ export const getVenmoSavePaymentButtonEagerCode = (): string => `
 // Option 2: Eager vault token creation
 // The vault setup token is created on page load and passed directly as a prop.
 import { useEffect, useState } from "react";
-import { PayPalProvider, VenmoSavePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, VenmoSavePaymentButton } from "@paypal/react-paypal-js";
 
 function SaveVenmoAccount() {
     const [vaultSetupToken, setVaultSetupToken] = useState<string | null>(null);
@@ -316,7 +316,7 @@ export default function App() {
 export const getPayPalSavePaymentButtonCode = (): string => `
 // Option 1: Lazy vault token creation (Recommended)
 // The vault setup token is created only when the buyer clicks the button.
-import { PayPalProvider, PayPalSavePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalSavePaymentButton } from "@paypal/react-paypal-js";
 
 async function createVaultToken() {
     const response = await fetch("/api/paypal/create-vault-token", {
@@ -351,7 +351,7 @@ export const getPayPalSavePaymentButtonEagerCode = (): string => `
 // Option 2: Eager vault token creation
 // The vault setup token is created on page load and passed directly as a prop.
 import { useEffect, useState } from "react";
-import { PayPalProvider, PayPalSavePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalSavePaymentButton } from "@paypal/react-paypal-js";
 
 function Checkout() {
     const [vaultSetupToken, setVaultSetupToken] = useState<string | null>(null);
@@ -402,7 +402,7 @@ import {
     PayPalProvider,
     PayLaterOneTimePaymentButton,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {
@@ -468,7 +468,7 @@ import {
     PayPalProvider,
     PayLaterOneTimePaymentButton,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function Checkout() {
     const [orderId, setOrderId] = useState<string | null>(null);
@@ -530,7 +530,7 @@ export default function App() {
 export const getPayPalGuestPaymentButtonCode = (): string => `
 // Option 1: Lazy order creation (Recommended)
 // The order is created only when the buyer clicks the button.
-import { PayPalProvider, PayPalGuestPaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalGuestPaymentButton } from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {
@@ -566,7 +566,7 @@ export const getPayPalGuestPaymentButtonEagerCode = (): string => `
 // Option 2: Eager order creation
 // The order is created on page load and passed directly as a prop.
 import { useEffect, useState } from "react";
-import { PayPalProvider, PayPalGuestPaymentButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalGuestPaymentButton } from "@paypal/react-paypal-js";
 
 function Checkout() {
     const [orderId, setOrderId] = useState<string | null>(null);
@@ -611,7 +611,7 @@ export default function App() {
 // ─── PayPalSubscriptionButton (no XOR pattern) ─────────────────────────────
 
 export const getPayPalSubscriptionButtonCode = (): string => `
-import { PayPalProvider, PayPalSubscriptionButton } from "@paypal/react-paypal-js/sdk-v6";
+import { PayPalProvider, PayPalSubscriptionButton } from "@paypal/react-paypal-js";
 
 async function createSubscription() {
     const response = await fetch("/api/paypal/create-subscription", {
@@ -655,7 +655,7 @@ import {
     PayPalProvider,
     PayPalCreditSavePaymentButton,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 async function createVaultToken() {
     const response = await fetch("/api/paypal/create-vault-token", {
@@ -719,7 +719,7 @@ import {
     PayPalProvider,
     PayPalCreditSavePaymentButton,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 function Checkout() {
     const [vaultSetupToken, setVaultSetupToken] = useState<string | null>(null);
@@ -790,7 +790,7 @@ import {
     usePayPalCardFields,
     usePayPalCardFieldsOneTimePaymentSession,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import { useEffect } from "react";
 
 async function createOrder() {
@@ -922,7 +922,7 @@ import {
     usePayPalCardFields,
     usePayPalCardFieldsSavePaymentSession,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import { useEffect } from "react";
 
 async function createVaultSetupToken() {
@@ -1042,7 +1042,7 @@ import {
     PayPalProvider,
     ApplePayOneTimePaymentButton,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {
@@ -1144,7 +1144,7 @@ import {
     PayPalProvider,
     GooglePayOneTimePaymentButton,
     useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 
 async function createOrder() {
     const response = await fetch("/api/paypal/create-order", {

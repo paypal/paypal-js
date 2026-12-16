@@ -2,7 +2,7 @@ import { BraintreePayPalCheckout } from "./braintree/paypalCheckout";
 import { DISPATCH_ACTION, SCRIPT_LOADING_STATE } from "./enums";
 
 import type { ReactNode, Dispatch } from "react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 export interface ReactPayPalScriptOptions extends PayPalScriptOptions {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Allow any for dynamic SDK options

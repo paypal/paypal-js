@@ -21,7 +21,7 @@ import type {
 import type {
   PayPalHostedFieldsComponent,
   HostedFieldsHandler,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 /**
 This `<PayPalHostedFieldsProvider />` provider component wraps the form field elements and accepts props like `createOrder()`.

@@ -2,7 +2,7 @@ import {
   CreateOrderActions,
   CreateOrderData,
   OnClickActions,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 import { renderHook } from "@testing-library/react-hooks";
 
 import { useProxyProps } from "./useProxyProps";

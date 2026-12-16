@@ -1,7 +1,7 @@
 import { action } from "storybook/actions";
 import { dispatchPaymentResult } from "../PaymentResult";
 
-import type { BraintreeOnCancelData } from "@paypal/react-paypal-js/sdk-v6";
+import type { BraintreeOnCancelData } from "@paypal/react-paypal-js";
 
 export const BRAINTREE_SAMPLE_INTEGRATION_API =
   import.meta.env.STORYBOOK_BRAINTREE_API_URL ||

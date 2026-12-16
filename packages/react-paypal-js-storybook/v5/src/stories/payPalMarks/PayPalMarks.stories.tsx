@@ -6,7 +6,7 @@ import {
   PayPalMarks,
   PayPalButtons,
   FUNDING,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import { getOptionsFromQueryString, createOrder, onApprove } from "../utils";
 import { COMPONENT_PROPS_CATEGORY, ORDER_ID, APPROVE } from "../constants";
 import { InEligibleError, defaultProps } from "../commons";
@@ -15,11 +15,11 @@ import { getDefaultCode, getRadioButtonsCode } from "./code";
 
 import type { FC, ChangeEvent } from "react";
 import type { StoryFn } from "@storybook/react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 import type {
   PayPalButtonsComponentOptions,
   FUNDING_SOURCE,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
 const scriptProviderOptions: PayPalScriptOptions = {
   clientId: "test",

@@ -4,14 +4,14 @@ import {
   PayPalScriptProvider,
   FUNDING,
   PayPalButtons,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 import { getOptionsFromQueryString, generateRandomString } from "../utils";
 import DocPageStructure from "../components/DocPageStructure";
 import { InEligibleError } from "../commons";
 import { getDefaultCode } from "./code";
 
 import type { FC } from "react";
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 
 const scriptProviderOptions: PayPalScriptOptions = {
   clientId:

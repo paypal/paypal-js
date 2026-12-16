@@ -4,8 +4,8 @@ import {
   BraintreePayPalBillingAgreementButton,
   INSTANCE_LOADING_STATE,
   useBraintreePayPal,
-} from "@paypal/react-paypal-js/sdk-v6";
-import type { BraintreeApprovalData } from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
+import type { BraintreeApprovalData } from "@paypal/react-paypal-js";
 
 import { action } from "storybook/actions";
 import { dispatchPaymentResult } from "../../shared/PaymentResult";

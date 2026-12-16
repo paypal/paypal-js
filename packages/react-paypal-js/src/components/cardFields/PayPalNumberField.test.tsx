@@ -4,7 +4,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import {
   loadScript,
   PayPalCardFieldsIndividualFieldOptions,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 import { mock } from "jest-mock-extended";
 
 import { PayPalNumberField } from "./PayPalNumberField";
@@ -33,7 +33,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   </ErrorBoundary>
 );
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
 }));
 const mockCreateOrder = mock<() => Promise<string>>();

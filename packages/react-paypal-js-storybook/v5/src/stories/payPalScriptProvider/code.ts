@@ -4,7 +4,7 @@ export const getDefaultCode = (deferLoading: boolean): string =>
 	usePayPalScriptReducer,
 	getScriptID,
 	destroySDKScript,
-} from "@paypal/react-paypal-js";
+} from "@paypal/react-paypal-js/sdk-v5";
 
 const SCRIPT_PROVIDER_OPTIONS = {
 	clientId: "test",

@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { mock } from "jest-mock-extended";
-import { loadScript } from "@paypal/paypal-js";
+import { loadScript } from "@paypal/paypal-js/sdk-v5";
 
 import { PayPalButtons } from "./PayPalButtons";
 import { PayPalScriptProvider } from "./PayPalScriptProvider";
@@ -18,9 +18,9 @@ import type {
   PayPalButtonsComponent,
   PayPalButtonsComponentOptions,
   PayPalNamespace,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
 }));
 

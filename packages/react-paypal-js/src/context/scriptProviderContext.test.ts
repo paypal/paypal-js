@@ -8,7 +8,7 @@ import {
 import { SCRIPT_ID } from "../constants";
 import { DISPATCH_ACTION, SCRIPT_LOADING_STATE } from "../types/enums";
 
-import type { PayPalScriptOptions } from "@paypal/paypal-js";
+import type { PayPalScriptOptions } from "@paypal/paypal-js/sdk-v5";
 import type { ScriptContextState } from "./../types/scriptProviderTypes";
 import type { BraintreePayPalCheckout } from "./../types/braintree/paypalCheckout";
 

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { render, waitFor, screen, fireEvent } from "@testing-library/react";
 import { ErrorBoundary } from "react-error-boundary";
-import { PayPalNamespace, loadScript } from "@paypal/paypal-js";
+import { PayPalNamespace, loadScript } from "@paypal/paypal-js/sdk-v5";
 import { mock } from "jest-mock-extended";
 
 import { PayPalScriptProvider } from "../PayPalScriptProvider";
@@ -14,12 +14,12 @@ import { PayPalExpiryField } from "./PayPalExpiryField";
 import type {
   PayPalCardFieldsComponent,
   PayPalCardFieldsComponentOptions,
-} from "@paypal/paypal-js";
+} from "@paypal/paypal-js/sdk-v5";
 import type { ReactNode } from "react";
 
 const MOCK_ELEMENT_ID = "mock-element";
 
-jest.mock("@paypal/paypal-js", () => ({
+jest.mock("@paypal/paypal-js/sdk-v5", () => ({
   loadScript: jest.fn(),
 }));
 

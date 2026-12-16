@@ -8,7 +8,7 @@ import {
   hashStr,
 } from "./utils";
 
-import type { PayPalNamespace } from "@paypal/paypal-js";
+import type { PayPalNamespace } from "@paypal/paypal-js/sdk-v5";
 import type { BraintreeNamespace } from "./types";
 
 describe("generateErrorMessage", () => {

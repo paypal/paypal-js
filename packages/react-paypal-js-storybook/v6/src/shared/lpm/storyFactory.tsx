@@ -1,15 +1,12 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import * as SDKV6 from "@paypal/react-paypal-js/sdk-v6";
-import {
-  LPM_REGISTRY,
-  useEligibleMethods,
-} from "@paypal/react-paypal-js/sdk-v6";
+import * as SDKV6 from "@paypal/react-paypal-js";
+import { LPM_REGISTRY, useEligibleMethods } from "@paypal/react-paypal-js";
 import type {
   LPMName,
   LPMOneTimePaymentButtonProps,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import {
   createOrder,
   disabledArgType,

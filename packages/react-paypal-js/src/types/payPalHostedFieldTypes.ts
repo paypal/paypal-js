@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { HostedFieldsHandler, Installments } from "@paypal/paypal-js";
+import type {
+  HostedFieldsHandler,
+  Installments,
+} from "@paypal/paypal-js/sdk-v5";
 
 export type PayPalHostedFieldsNamespace = {
   components: string | string[] | undefined;

@@ -276,13 +276,13 @@ export const useFiuuOneTimePaymentSession = /*#__PURE__*/ createLPMHook("fiuu");
 export const useLithuaniaBanksOneTimePaymentSession =
   /*#__PURE__*/ createLPMHook("lithuaniaBanks");
 
-// Provider + context utilities are re-exported through the single ./sdk-v6
+// Provider + context utilities are re-exported through the single root
 // public entry so PayPal and LPM components share the same React context.
 export { PayPalProvider } from "./components/PayPalProvider";
 export { usePayPal } from "./hooks/usePayPal";
 export { INSTANCE_LOADING_STATE } from "./types/ProviderEnums";
 
-// Generic LPM exports are also exposed through the single ./sdk-v6 entry.
+// Generic LPM exports are also exposed through the single root entry.
 export {
   LPMOneTimePaymentButton,
   type LPMOneTimePaymentButtonProps,

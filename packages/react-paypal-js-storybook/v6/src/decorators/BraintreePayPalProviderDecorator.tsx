@@ -4,7 +4,7 @@ import type { Decorator } from "@storybook/react";
 import {
   BraintreePayPalProvider,
   type BraintreeV6Namespace,
-} from "@paypal/react-paypal-js/sdk-v6";
+} from "@paypal/react-paypal-js";
 import { getBraintreeClientToken } from "../shared/braintree/utils";
 
 declare global {

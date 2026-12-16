@@ -20,7 +20,7 @@ export { usePayPalCardFields } from "./components/cardFields/hooks";
 
 import * as constants from "@paypal/sdk-constants/dist/module";
 
-import type { FUNDING_SOURCE } from "@paypal/paypal-js";
+import type { FUNDING_SOURCE } from "@paypal/paypal-js/sdk-v5";
 
 // We do not re-export `FUNDING` from the `sdk-constants` module
 // directly because it has no type definitions.
