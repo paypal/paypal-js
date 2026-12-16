@@ -64,7 +64,7 @@ export const BraintreePayPalOneTimePaymentButton = ({
   lineItems,
   shippingOptions,
   amountBreakdown,
-}: BraintreePayPalButtonProps): JSX.Element | null => {
+}: BraintreePayPalButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     useBraintreePayPalOneTimePaymentSession({
       onApprove,

@@ -7,10 +7,11 @@
     "moduleResolution": "bundler",
     "target": "es5",
     "strict": true,
-    // TODO: Remove skipLibCheck once we upgrade react-paypal-js storybook to v10.
-    // Currently there's a chai type conflict due to version mismatch and will cause CI/CD pipeline to fail:
-    // - vitest@1.6.1 -> @vitest/expect@1.6.1
-    // - storybook@10.2.6 -> @vitest/expect@3.2.4 -> @types/chai@5.2.2
+    // This config includes test files so editors and the test typecheck see them.
+    // Vitest's declarations fail type checking (@vitest/expect chai assertion clash,
+    // and #private fields under target es5), so library checks are skipped here.
+    // Published code (src + hand-written types/*.d.ts) is checked with
+    // skipLibCheck disabled via tsconfig.lib.json.
     "skipLibCheck": true,
 
     // these are overridden by the Rollup plugin

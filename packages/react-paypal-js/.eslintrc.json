@@ -33,6 +33,13 @@
     "max-params": ["error", 3],
     "curly": "warn",
     "eqeqeq": "warn",
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "TSQualifiedName[left.type='Identifier'][left.name='JSX']",
+        "message": "Use React.JSX instead of the global JSX namespace. @types/react 19 removed the global, so it breaks consumers' type checking."
+      }
+    ],
     "import/order": [
       1,
       {

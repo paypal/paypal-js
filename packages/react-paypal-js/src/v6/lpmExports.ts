@@ -33,7 +33,7 @@ type NamedLPMButtonProps = Omit<LPMOneTimePaymentButtonProps, "lpm">;
 type NamedLPMHookProps = Omit<UseLPMOneTimePaymentSessionProps, "lpm">;
 
 function createLPMButton(lpm: LPMName) {
-  const Component = (props: NamedLPMButtonProps): JSX.Element | null =>
+  const Component = (props: NamedLPMButtonProps): React.JSX.Element | null =>
     React.createElement(LPMOneTimePaymentButton, {
       lpm,
       ...props,

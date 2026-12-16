@@ -92,7 +92,8 @@ export type CreateOrderCallback = () => CreateOrderPromise;
  */
 export type BasePaymentSession = {
   start: (
-    options?: PresentationModeOptionsForAuto = { presentationMode: "auto" },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    options?: PresentationModeOptionsForAuto,
     PaymentSessionPromise?: CreateOrderPromise,
   ) => Promise<void>;
   destroy: () => void;

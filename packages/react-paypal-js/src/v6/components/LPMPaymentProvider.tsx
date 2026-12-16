@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useRef, type JSX } from "react";
+import React, { createContext, useContext, useRef } from "react";
 
 import { useLPMOneTimePaymentSession } from "../hooks/useLPMOneTimePaymentSession";
 import { usePayPal } from "../hooks/usePayPal";
@@ -47,9 +47,7 @@ export const LPMSessionHandleContext =
  * `unknown` — so merchants (and tests) never need to cast the result.
  */
 export type FieldComponents<Fields extends readonly LPMFieldType[]> = {
-  [
-    F in Fields[number] as `${Capitalize<F>}Field`
-  ]: React.FC<LPMFieldComponentProps>;
+  [F in Fields[number] as `${Capitalize<F>}Field`]: React.FC<LPMFieldComponentProps>;
 };
 
 /**
@@ -79,7 +77,9 @@ export type LPMEnhancedHookReturn<
    * the active session through {@link LPMSessionContext} and
    * {@link LPMSessionHandleContext}.
    */
-  LPMSessionProvider: (props: { children: React.ReactNode }) => JSX.Element;
+  LPMSessionProvider: (props: {
+    children: React.ReactNode;
+  }) => React.JSX.Element;
 } & FieldComponents<Fields>;
 
 // ─── Session handle ───────────────────────────────────────────────────────────
@@ -138,12 +138,15 @@ function capitalize(s: string): string {
 export function createLPMButtonComponent(
   buttonTag: string,
   displayName: string,
-): { (props: LPMButtonComponentProps): JSX.Element; displayName: string } {
+): {
+  (props: LPMButtonComponentProps): React.JSX.Element;
+  displayName: string;
+} {
   function ButtonComponent({
     type = "pay",
     disabled,
     ...rest
-  }: LPMButtonComponentProps): JSX.Element {
+  }: LPMButtonComponentProps): React.JSX.Element {
     const handle = useContext(LPMSessionHandleContext);
     const { isHydrated } = usePayPal();
     const isPending = handle?.isPending ?? false;
@@ -184,7 +187,7 @@ function createFieldComponent(
     containerStyles,
     containerClassName,
     value,
-  }: LPMFieldComponentProps): JSX.Element {
+  }: LPMFieldComponentProps): React.JSX.Element {
     const session = useContext(LPMSessionContext);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -291,14 +294,14 @@ export function createEnhancedLPMHook<
 
     // Stable Provider component created once per hook instantiation.
     const LPMSessionProviderRef = useRef<
-      ((props: { children: React.ReactNode }) => JSX.Element) | null
+      ((props: { children: React.ReactNode }) => React.JSX.Element) | null
     >(null);
     if (!LPMSessionProviderRef.current) {
       const LPMSessionProvider = ({
         children,
       }: {
         children: React.ReactNode;
-      }): JSX.Element => (
+      }): React.JSX.Element => (
         <LPMSessionContext.Provider value={sessionRef.current}>
           <LPMSessionHandleContext.Provider value={handleRef.current}>
             {children}

@@ -118,9 +118,8 @@ export type PayPalPresentationModeOptions =
 
 export type OneTimePaymentSession = BasePaymentSession & {
   start: (
-    presentationModeOptions?: PayPalPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    presentationModeOptions?: PayPalPresentationModeOptions,
     paymentSessionPromise?: Promise<{ orderId: string }>,
   ) => Promise<void | { redirectURL?: string }>;
   hasReturned?: () => boolean;
@@ -129,9 +128,8 @@ export type OneTimePaymentSession = BasePaymentSession & {
 
 export type SavePaymentSession = Omit<BasePaymentSession, "start"> & {
   start: (
-    presentationModeOptions?: PayPalPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    presentationModeOptions?: PayPalPresentationModeOptions,
     paymentSessionPromise?: Promise<{ vaultSetupToken: string }>,
   ) => Promise<void>;
   hasReturned?: () => boolean;

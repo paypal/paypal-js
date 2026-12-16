@@ -35,7 +35,7 @@ export type PayPalCreditSavePaymentButtonProps =
 export const PayPalCreditSavePaymentButton = ({
   disabled = false,
   ...hookProps
-}: PayPalCreditSavePaymentButtonProps): JSX.Element | null => {
+}: PayPalCreditSavePaymentButtonProps): React.JSX.Element | null => {
   const { eligiblePaymentMethods, isHydrated } = usePayPal();
   const { error, isPending, handleClick } =
     usePayPalCreditSavePaymentSession(hookProps);

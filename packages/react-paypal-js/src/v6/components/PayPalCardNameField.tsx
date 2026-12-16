@@ -29,7 +29,7 @@ export const PayPalCardNameField = ({
   ariaDescription,
   ariaLabel,
   ariaInvalidErrorMessage,
-}: PayPalCardNameFieldProps): JSX.Element | null => {
+}: PayPalCardNameFieldProps): React.JSX.Element | null => {
   return (
     <PayPalCardField
       type="name"

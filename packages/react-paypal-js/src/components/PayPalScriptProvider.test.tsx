@@ -255,7 +255,7 @@ function setupTestComponent() {
   function TestComponent({
     children = null,
   }: {
-    children?: JSX.Element | null;
+    children?: React.JSX.Element | null;
   }) {
     const [scriptState] = usePayPalScriptReducer();
     Object.assign(state, scriptState);
@@ -272,7 +272,7 @@ function ResetParamsOnClick({
   options,
 }: {
   options: PayPalScriptOptions;
-}): JSX.Element {
+}): React.JSX.Element {
   const [, dispatch] = usePayPalScriptReducer();
 
   function onClick() {

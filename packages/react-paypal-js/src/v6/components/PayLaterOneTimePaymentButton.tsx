@@ -57,7 +57,7 @@ export type PayLaterOneTimePaymentButtonProps =
 export const PayLaterOneTimePaymentButton = ({
   disabled = false,
   ...hookProps
-}: PayLaterOneTimePaymentButtonProps): JSX.Element | null => {
+}: PayLaterOneTimePaymentButtonProps): React.JSX.Element | null => {
   const { eligiblePaymentMethods, isHydrated } = usePayPal();
   const { error, isPending, handleClick } =
     usePayLaterOneTimePaymentSession(hookProps);

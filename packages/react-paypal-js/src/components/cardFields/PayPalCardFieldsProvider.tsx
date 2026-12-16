@@ -32,7 +32,7 @@ The state managed by the provider is accessible through our custom hook `usePayP
 export const PayPalCardFieldsProvider = ({
   children,
   ...props
-}: CardFieldsProviderProps): JSX.Element => {
+}: CardFieldsProviderProps): React.JSX.Element => {
   const proxyInputEvents = useProxyProps(
     props.inputEvents as Record<PropertyKey, unknown>,
   );

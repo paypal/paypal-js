@@ -20,6 +20,7 @@ const outputConfigForBrowserBundle = {
     "\nwindow.paypalLoadScript = paypalLoadScript.loadScript;",
 };
 const tsconfigOverride = {
+  tsconfig: "./tsconfig.lib.json",
   exclude: ["node_modules", "**/*.test.ts"],
 };
 

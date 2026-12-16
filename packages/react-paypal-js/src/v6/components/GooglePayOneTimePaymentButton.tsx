@@ -59,7 +59,7 @@ export const GooglePayOneTimePaymentButton = ({
   buttonSizeMode = "fill",
   buttonLocale,
   ...hookProps
-}: GooglePayOneTimePaymentButtonProps): JSX.Element | null => {
+}: GooglePayOneTimePaymentButtonProps): React.JSX.Element | null => {
   const { isPending, handleClick, handleDestroy, createGooglePayButton } =
     useGooglePayOneTimePaymentSession(hookProps);
   const { isHydrated } = usePayPal();

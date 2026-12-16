@@ -36,9 +36,8 @@ export type PayPalSubscriptionPaymentSession = Omit<
   "start"
 > & {
   start: (
-    presentationModeOptions?: PayPalSubscriptionPresentationModeOptions = {
-      presentationMode: "auto",
-    },
+    /** Defaults to `{ presentationMode: "auto" }` when omitted. */
+    presentationModeOptions?: PayPalSubscriptionPresentationModeOptions,
     subscriptionsOptionsPromise?: Promise<{ subscriptionId: string }>,
   ) => Promise<void | { redirectURL?: string }>;
   hasReturned?: () => boolean;

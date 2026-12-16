@@ -1,5 +1,4 @@
 import React, {
-  JSX,
   ReactNode,
   useCallback,
   useEffect,
@@ -82,7 +81,7 @@ export const PayPalCardFieldsProvider = ({
   amount,
   isCobrandedEligible,
   ...eventHandlers
-}: CardFieldsProviderProps): JSX.Element => {
+}: CardFieldsProviderProps): React.JSX.Element => {
   const { sdkInstance, loadingStatus } = usePayPal();
   const [cardFieldsSession, setCardFieldsSession] =
     useState<CardFieldsSession | null>(null);

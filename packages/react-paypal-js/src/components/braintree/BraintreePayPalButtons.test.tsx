@@ -63,7 +63,7 @@ const setup = () => {
 };
 
 const onError = jest.fn();
-const wrapper = ({ children }: { children: JSX.Element }) => (
+const wrapper = ({ children }: { children: React.JSX.Element }) => (
   <ErrorBoundary fallback={<div>Error</div>} onError={onError}>
     {children}
   </ErrorBoundary>

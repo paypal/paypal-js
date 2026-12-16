@@ -41,7 +41,7 @@ export const VenmoSavePaymentButton = ({
   type = "pay",
   disabled = false,
   ...hookProps
-}: VenmoSavePaymentButtonProps): JSX.Element | null => {
+}: VenmoSavePaymentButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     useVenmoSavePaymentSession(hookProps);
   const { isHydrated } = usePayPal();

@@ -39,7 +39,7 @@ export const ApplePayOneTimePaymentButton = ({
   locale = "en",
   className,
   ...hookProps
-}: ApplePayOneTimePaymentButtonProps): JSX.Element | null => {
+}: ApplePayOneTimePaymentButtonProps): React.JSX.Element | null => {
   const { error, handleClick, handleDestroy } =
     useApplePayOneTimePaymentSession(hookProps);
   const { isHydrated } = usePayPal();

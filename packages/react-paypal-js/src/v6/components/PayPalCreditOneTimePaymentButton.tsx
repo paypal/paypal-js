@@ -53,7 +53,7 @@ export type PayPalCreditOneTimePaymentButtonProps =
 export const PayPalCreditOneTimePaymentButton = ({
   disabled = false,
   ...hookProps
-}: PayPalCreditOneTimePaymentButtonProps): JSX.Element | null => {
+}: PayPalCreditOneTimePaymentButtonProps): React.JSX.Element | null => {
   const { eligiblePaymentMethods, isHydrated } = usePayPal();
   const { error, isPending, handleClick } =
     usePayPalCreditOneTimePaymentSession(hookProps);

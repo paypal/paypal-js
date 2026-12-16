@@ -14,34 +14,7 @@ Each package has its own documentation in its respective README.
 
 ### Contributing
 
-#### Tools used
-
-- [changesets](https://github.com/changesets/changesets) for tracking version changes
-- [npm workspaces](https://docs.npmjs.com/cli/v7/using-npm/workspaces/) for monorepo package management
-- [prettier](https://prettier.io) for code formatting
-
-#### Steps to make a change
-
-1. Install dependencies:
-
-   ```
-   npm install
-   ```
-
-2. Make proposed changes
-3. Run tests
-
-   ```
-   npm test
-   ```
-
-4. Add a changeset for versioning
-
-   ```
-   npm run changeset:add
-   ```
-
-5. Open a new PR
+See the [contributing guide](./.github/CONTRIBUTING.md) to set up the repo, run tests and open a pull request. Every pull request needs a changeset (`npm run changeset:add`), or CI will fail.
 
 ### Releasing
 

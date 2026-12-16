@@ -29,7 +29,7 @@ export const PayPalCardCvvField = ({
   ariaDescription,
   ariaLabel,
   ariaInvalidErrorMessage,
-}: PayPalCardCvvFieldProps): JSX.Element | null => {
+}: PayPalCardCvvFieldProps): React.JSX.Element | null => {
   return (
     <PayPalCardField
       type="cvv"

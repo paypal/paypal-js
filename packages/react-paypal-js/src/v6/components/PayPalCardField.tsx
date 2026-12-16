@@ -27,7 +27,7 @@ export const PayPalCardField = ({
   containerStyles,
   containerClassName,
   ...options
-}: PayPalCardFieldProps): JSX.Element | null => {
+}: PayPalCardFieldProps): React.JSX.Element | null => {
   const { cardFieldsSession, setError } = usePayPalCardFieldsSession();
   const cardFieldContainerRef = useRef<HTMLDivElement>(null);
   const optionsRef = useRef<CardFieldOptions>(options);

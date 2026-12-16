@@ -60,7 +60,7 @@ export const BraintreePayPalBillingAgreementButton = ({
   // Object data options
   planMetadata,
   shippingAddressOverride,
-}: BraintreePayPalBillingAgreementButtonProps): JSX.Element | null => {
+}: BraintreePayPalBillingAgreementButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     useBraintreePayPalBillingAgreementSession({
       onApprove,

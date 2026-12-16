@@ -55,7 +55,7 @@ export const BraintreePayPalCheckoutWithVaultButton = ({
   lineItems,
   shippingOptions,
   amountBreakdown,
-}: BraintreePayPalCheckoutWithVaultButtonProps): JSX.Element | null => {
+}: BraintreePayPalCheckoutWithVaultButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     useBraintreePayPalCheckoutWithVaultSession({
       onApprove,
