@@ -1,6 +1,6 @@
 {
   "name": "@paypal/react-paypal-js",
-  "version": "10.6.2",
+  "version": "11.0.0",
   "description": "React components for the PayPal JS SDK",
   "keywords": [
     "react",
@@ -79,7 +79,7 @@
   },
   "homepage": "https://paypal.github.io/paypal-js/web-sdk-v6-react-storybook/",
   "dependencies": {
-    "@paypal/paypal-js": "^11.3.1",
+    "@paypal/paypal-js": "^12.0.0",
     "@paypal/sdk-constants": "^1.0.122",
     "server-only": "^0.0.1"
   },
