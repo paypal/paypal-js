@@ -79,7 +79,9 @@ describe("loadScriptWithRetry()", () => {
       return node;
     });
 
-    await expect(loadScriptWithRetry(buildParams())).rejects.toBe(
+    const error = await loadScriptWithRetry(buildParams()).catch((e) => e);
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).toBe(
       "The window.paypal global variable is not available",
     );
   });
