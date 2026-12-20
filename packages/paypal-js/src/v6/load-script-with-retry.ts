@@ -154,7 +154,9 @@ export function loadScriptWithRetry({
         );
 
         return reject(
-          `The window.${namespace} global variable is not available`,
+          new Error(
+            `The window.${namespace} global variable is not available`,
+          ),
         );
       }
       scriptElement.setAttribute(
