@@ -364,6 +364,43 @@ describe("useBraintreePayPalOneTimePaymentSession", () => {
       ).toHaveBeenCalledWith(expect.objectContaining({ amount: "20.00" }));
     });
 
+    test("should forward contactPreference and recreate session when it changes", () => {
+      // The real hook returns a stable proxy, so only contactPreference can trigger the effect
+      mockUseProxyProps.mockImplementation(
+        jest.requireActual("../../utils").useProxyProps,
+      );
+
+      const { rerender } = renderHook(
+        (props: UseBraintreePayPalOneTimePaymentSessionProps) =>
+          useBraintreePayPalOneTimePaymentSession(props),
+        {
+          initialProps: {
+            ...defaultProps,
+            contactPreference: "NO_CONTACT_INFO",
+          },
+        },
+      );
+
+      expect(
+        mockCheckoutInstance.createOneTimePaymentSession,
+      ).toHaveBeenCalledWith(
+        expect.objectContaining({ contactPreference: "NO_CONTACT_INFO" }),
+      );
+
+      mockCheckoutInstance.createOneTimePaymentSession.mockClear();
+
+      rerender({ ...defaultProps, contactPreference: "UPDATE_CONTACT_INFO" });
+
+      expect(
+        mockCheckoutInstance.createOneTimePaymentSession,
+      ).toHaveBeenCalledTimes(1);
+      expect(
+        mockCheckoutInstance.createOneTimePaymentSession,
+      ).toHaveBeenCalledWith(
+        expect.objectContaining({ contactPreference: "UPDATE_CONTACT_INFO" }),
+      );
+    });
+
     test("should recreate session when checkout instance changes", () => {
       const { rerender } = renderHook(() =>
         useBraintreePayPalOneTimePaymentSession(defaultProps),

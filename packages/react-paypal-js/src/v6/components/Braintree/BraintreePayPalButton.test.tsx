@@ -4,6 +4,7 @@ import { render, fireEvent } from "@testing-library/react";
 import { BraintreePayPalOneTimePaymentButton } from "./BraintreePayPalOneTimePaymentButton";
 import { useBraintreePayPalOneTimePaymentSession } from "../../hooks/Braintree/useBraintreePayPalOneTimePaymentSession";
 import { useBraintreePayPal } from "../../hooks/Braintree/useBraintreePayPal";
+import { INSTANCE_LOADING_STATE } from "../../types/ProviderEnums";
 
 jest.mock(
   "../../hooks/Braintree/useBraintreePayPalOneTimePaymentSession",
@@ -184,6 +185,53 @@ describe("BraintreePayPalOneTimePaymentButton", () => {
       shippingOptions: undefined,
       amountBreakdown: undefined,
     });
+  });
+
+  it("should forward shipping and contact options to createOneTimePaymentSession", () => {
+    mockUseBraintreePayPalOneTimePaymentSession.mockImplementation(
+      jest.requireActual(
+        "../../hooks/Braintree/useBraintreePayPalOneTimePaymentSession",
+      ).useBraintreePayPalOneTimePaymentSession,
+    );
+    const createOneTimePaymentSession = jest
+      .fn()
+      .mockReturnValue({ start: jest.fn() });
+    mockUseBraintreePayPal.mockReturnValue({
+      braintreePayPalCheckoutInstance: { createOneTimePaymentSession },
+      loadingStatus: INSTANCE_LOADING_STATE.RESOLVED,
+      error: null,
+      isHydrated: true,
+    });
+    const options = {
+      shippingCallbackUrl: "https://example.com/shipping",
+      shippingAddressOverride: {
+        line1: "123 Main St",
+        city: "San Jose",
+        state: "CA",
+        postalCode: "95131",
+        countryCode: "US",
+      },
+      contactPreference: "UPDATE_CONTACT_INFO" as const,
+    };
+
+    render(
+      <BraintreePayPalOneTimePaymentButton
+        onApprove={() => Promise.resolve()}
+        amount="10.00"
+        currency="USD"
+        type="checkout"
+        disabled
+        {...options}
+      />,
+    );
+
+    expect(createOneTimePaymentSession).toHaveBeenCalledTimes(1);
+    expect(createOneTimePaymentSession).toHaveBeenCalledWith(
+      expect.objectContaining(options),
+    );
+    const sessionOptions = createOneTimePaymentSession.mock.calls[0][0];
+    expect(sessionOptions).not.toHaveProperty("type");
+    expect(sessionOptions).not.toHaveProperty("disabled");
   });
 
   it("should log error to console when an error from the hook is present", () => {
