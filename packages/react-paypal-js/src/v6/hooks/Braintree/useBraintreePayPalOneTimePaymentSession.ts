@@ -89,6 +89,7 @@ export function useBraintreePayPalOneTimePaymentSession({
   displayName,
   presentationMode,
   shippingCallbackUrl,
+  contactPreference,
   // Object/array data options (require deep comparison)
   lineItems,
   shippingOptions,
@@ -167,6 +168,7 @@ export function useBraintreePayPalOneTimePaymentSession({
           displayName,
           presentationMode,
           shippingCallbackUrl,
+          contactPreference,
           lineItems: memoizedLineItems,
           shippingOptions: memoizedShippingOptions,
           amountBreakdown: memoizedAmountBreakdown,
@@ -202,6 +204,7 @@ export function useBraintreePayPalOneTimePaymentSession({
     displayName,
     presentationMode,
     shippingCallbackUrl,
+    contactPreference,
     memoizedLineItems,
     memoizedShippingOptions,
     memoizedAmountBreakdown,

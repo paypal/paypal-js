@@ -4,6 +4,7 @@ import { render, fireEvent } from "@testing-library/react";
 import { BraintreePayPalCheckoutWithVaultButton } from "./BraintreePayPalCheckoutWithVaultButton";
 import { useBraintreePayPalCheckoutWithVaultSession } from "../../hooks/Braintree/useBraintreePayPalCheckoutWithVaultSession";
 import { useBraintreePayPal } from "../../hooks/Braintree/useBraintreePayPal";
+import { INSTANCE_LOADING_STATE } from "../../types/ProviderEnums";
 
 jest.mock(
   "../../hooks/Braintree/useBraintreePayPalCheckoutWithVaultSession",
@@ -186,6 +187,44 @@ describe("BraintreePayPalCheckoutWithVaultButton", () => {
         amountBreakdown: undefined,
       },
     );
+  });
+
+  it("should forward shippingCallbackUrl to createCheckoutWithVaultSession", () => {
+    mockUseBraintreePayPalCheckoutWithVaultSession.mockImplementation(
+      jest.requireActual(
+        "../../hooks/Braintree/useBraintreePayPalCheckoutWithVaultSession",
+      ).useBraintreePayPalCheckoutWithVaultSession,
+    );
+    const createCheckoutWithVaultSession = jest
+      .fn()
+      .mockReturnValue({ start: jest.fn() });
+    mockUseBraintreePayPal.mockReturnValue({
+      braintreePayPalCheckoutInstance: { createCheckoutWithVaultSession },
+      loadingStatus: INSTANCE_LOADING_STATE.RESOLVED,
+      error: null,
+      isHydrated: true,
+    });
+
+    render(
+      <BraintreePayPalCheckoutWithVaultButton
+        onApprove={() => Promise.resolve()}
+        amount="10.00"
+        currency="USD"
+        type="checkout"
+        disabled
+        shippingCallbackUrl="https://example.com/shipping"
+      />,
+    );
+
+    expect(createCheckoutWithVaultSession).toHaveBeenCalledTimes(1);
+    expect(createCheckoutWithVaultSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        shippingCallbackUrl: "https://example.com/shipping",
+      }),
+    );
+    const sessionOptions = createCheckoutWithVaultSession.mock.calls[0][0];
+    expect(sessionOptions).not.toHaveProperty("type");
+    expect(sessionOptions).not.toHaveProperty("disabled");
   });
 
   it("should log error to console when an error from the hook is present", () => {
